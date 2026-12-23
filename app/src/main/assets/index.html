@@ -15,6 +15,7 @@
     .hero{background:linear-gradient(130deg,#123c35,#20745b);color:#fff;padding:22px 18px 20px;border-radius:0 0 25px 25px}.topline,.section-head,.lesson-head,.qmeta,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
     .app-header{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#fffffff5;border-bottom:1px solid #e8eeea;box-shadow:0 3px 14px #142b2410;backdrop-filter:blur(12px)}
     .menu-button,.logo-button{background:transparent;color:var(--ink);padding:7px;border-radius:10px;font-size:22px}.logo-button{display:flex;align-items:center;gap:6px;color:var(--green);font-size:13px;font-weight:800;white-space:nowrap}.logo-button svg{width:34px;height:34px}
+    .language-switch{display:flex;align-items:center;gap:3px;background:#f0f4f2;border-radius:10px;padding:3px}.language-switch button{background:transparent;color:var(--muted);font-size:11px;font-weight:800;padding:6px;border-radius:7px}.language-switch button.active{background:#fff;color:var(--green);box-shadow:0 1px 5px #142b2415}
     .header-tabs{display:flex;gap:4px;background:#f0f4f2;border-radius:12px;padding:3px}    .header-tabs button{background:transparent;color:var(--muted);font-weight:700;font-size:11px;padding:8px 7px;border-radius:9px;white-space:nowrap}.header-tabs button.active{background:#fff;color:var(--green);box-shadow:0 1px 5px #142b2415}.logo-button span{display:none}
     .drawer-scrim{position:fixed;inset:0;z-index:25;background:#142b2466}.drawer{position:absolute;top:0;bottom:0;right:0;width:min(310px,86vw);background:#fff;padding:20px;box-shadow:-8px 0 24px #142b2425}.drawer h2{margin:4px 0 15px}.drawer button{display:block;width:100%;text-align:right;padding:12px;margin:5px 0;background:#f5f8f6;border-radius:10px;color:var(--ink);font-weight:650}
     .logo{font-weight:800}.pill{background:#ffffff20;border:1px solid #ffffff42;border-radius:99px;padding:5px 10px;font-size:12px}.hero h1{font-size:26px;line-height:1.25;margin:17px 0 7px}.hero p{color:#d9eee7;margin:0}
@@ -44,6 +45,7 @@
   <header class="app-header">
     <button class="menu-button" aria-label="فتح القائمة" onclick="toggleDrawer(true)">☰</button>
     <div class="header-tabs"><button id="studyTab" class="active" onclick="showStudy()">الدراسة والقواعد</button><button id="examsTab" onclick="showExams()">الامتحانات</button><button id="profileTab" onclick="showProfile()">حسابي</button></div>
+    <div class="language-switch" aria-label="Language"><button data-lang="ar" class="active" onclick="setLanguage('ar')">AR</button><button data-lang="nl" onclick="setLanguage('nl')">NL</button><button data-lang="en" onclick="setLanguage('en')">EN</button></div>
     <div class="logo-button"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="20" fill="none" stroke="#155e4b" stroke-width="5"/><circle cx="32" cy="36" r="5" fill="#155e4b"/><path d="M32 31V17M17 29l11 5m19-5-11 5M24 13 32 7l9 6-9 5zM32 17l-15-5m15 5 15-5" fill="none" stroke="#155e4b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 13v7" stroke="#df4040" stroke-width="3"/></svg><span>Theorie B</span></div>
   </header>
   <div id="drawer" class="drawer-scrim hide" onclick="if(event.target===this)toggleDrawer(false)"><aside class="drawer"><h2>التنقل والتصفية</h2><button onclick="showStudy();toggleDrawer(false)">الدراسة والقواعد</button><button onclick="filterExams('all');showExams();toggleDrawer(false)">كل الامتحانات</button><button onclick="filterExams('mock');showExams();toggleDrawer(false)">الفحوصات الشاملة</button><button onclick="filterExams('special');showExams();toggleDrawer(false)">اختبارات الأقسام</button><button onclick="showPage('vocabPage');renderVocab();toggleDrawer(false)">مصطلحات الطريق</button><button onclick="openReview('wrong');toggleDrawer(false)">مراجعة الأخطاء</button></aside></div>
@@ -81,6 +83,35 @@
 </div>
 <script src="traffic-signs.js"></script>
 <script>
+let appLanguage=localStorage.getItem('theorieBLanguage')||'ar';
+const uiText={
+ ar:{study:'الدراسة والقواعد',exams:'الامتحانات',profile:'حسابي',all:'الكل',mock:'الفحوصات الشاملة',special:'اختبارات الأقسام',start:'بدء الامتحان ←',previous:'السابق',next:'التالي',explanation:'شرح الإجابة',questionList:'قائمة الأسئلة',submit:'تسليم الامتحان ومراجعة الإجابات',back:'العودة إلى الامتحانات',studyTitle:'الدراسة والقواعد',examTitle:'اختبارات النظري · Theorie-examens',profileTitle:'الحساب الشخصي والإحصائيات',search:'ابحث بالعربية أو الهولندية أو الإنجليزية…',footer:'التعلّم للتدريب فقط — راجع دائماً أحدث قواعد المرور الهولندية الرسمية.',roadTerms:'مصطلحات الطريق'},
+ nl:{study:'Studie & regels',exams:'Examens',profile:'Mijn resultaten',all:'Alles',mock:'Oefenexamens',special:'Vakexamens',start:'Begin examen ←',previous:'Vorige',next:'Volgende',explanation:'Toelichting',questionList:'Vraaglijst',submit:'Inleveren en antwoorden bekijken',back:'Terug naar examens',studyTitle:'Studie & verkeersregels',examTitle:'Theorie-examens',profileTitle:'Mijn account & statistieken',search:'Zoeken in Nederlands, Arabisch of Engels…',footer:'Alleen voor oefendoeleinden — controleer altijd de actuele Nederlandse verkeersregels.',roadTerms:'Verkeerswoorden'},
+ en:{study:'Study & Rules',exams:'Exams',profile:'My Stats',all:'All',mock:'Full mock exams',special:'Specialist exams',start:'Start exam ←',previous:'Previous',next:'Next',explanation:'Answer explanation',questionList:'Question list',submit:'Submit and review answers',back:'Back to exams',studyTitle:'Study & Traffic Rules',examTitle:'Theory Exams',profileTitle:'My Account & Statistics',search:'Search in Dutch, Arabic or English…',footer:'For practice only — always check the latest official Dutch traffic rules.',roadTerms:'Road vocabulary'}
+};
+function setLanguage(lang){
+ appLanguage=['ar','nl','en'].includes(lang)?lang:'ar';localStorage.setItem('theorieBLanguage',appLanguage);
+ document.documentElement.lang=appLanguage;document.documentElement.dir=appLanguage==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===appLanguage));
+ applyLanguage();renderTopics();renderExams();if(document.getElementById('lessonDetailArea').innerHTML)updateVisibleLesson();
+}
+function applyLanguage(){
+ const u=uiText[appLanguage];
+ document.querySelector('#studyTab').textContent=u.study;document.querySelector('#examsTab').textContent=u.exams;document.querySelector('#profileTab').textContent=u.profile;
+ document.querySelectorAll('[data-filter]').forEach(b=>b.textContent=u[b.dataset.filter]);
+ const study=document.querySelector('#studyPage .section-head h2');if(study)study.textContent=u.studyTitle;
+ const exam=document.querySelector('#homePage .section-head h2');if(exam)exam.textContent=u.examTitle;
+ const profile=document.querySelector('#profilePage .section-head h2');if(profile)profile.textContent=u.profileTitle;
+ const search=document.querySelector('#vocabSearch');if(search)search.placeholder=u.search;
+ const footer=document.querySelector('footer');if(footer)footer.textContent=u.footer;
+ if(activeExam)renderExamQuestion();
+}
+function questionText(q){
+ if(appLanguage==='nl')return {q:q.nl||q.q,en:q.nl||q.nl||q.q,opts:q.optsNl||q.opts,why:q.whyNl||q.why};
+ if(appLanguage==='en')return {q:q.en||q.nl||q.q,opts:q.optsEn||(q.opts.map(o=>o),q.opts),why:q.whyEn||q.why};
+ return {q:q.q,opts:q.opts,why:q.why};
+}
+function updateVisibleLesson(){if(activeLessonId)openLesson(activeLessonId)}
 const examDefinitions=[
  ...Array.from({length:15},(_,i)=>({id:`mock-${i+1}`,group:'mock',badge:`الفحص ${i+1}`,title:`الفحص الشامل ${i+1}`,description:'أسئلة متنوعة في الأولويات واللوحات والمخاطر والسرعة والمركبة، بتدريب مستقل غير رسمي.',count:50,minutes:100,topics:['all'],art:'intersection'})),
  {id:'law',group:'special',badge:'الأوراق القانونية',title:'الأوراق القانونية ورخصة القيادة',description:'رخصة القيادة والتأمين والفحص الدوري APK والمسؤولية القانونية.',count:32,minutes:100,topics:['vehicle'],art:'document'},
@@ -99,6 +130,28 @@ const examDefinitions=[
  {id:'risk',group:'special',badge:'الخطورة والبيئة',title:'الخطورة والبيئة والأدوية والكحول',description:'الكحول والأدوية المؤثرة والقيادة الاقتصادية Het Nieuwe Rijden.',count:28,minutes:60,topics:['hazards','motorway','vehicle'],art:'warning'},
  {id:'hazard-3d',group:'special',badge:'ردات الفعل 3D',title:'ردات الفعل · مواقف مصورة',description:'اختر التصرف المناسب: الفرملة أو رفع القدم عن الوقود أو الاستمرار.',count:25,minutes:60,topics:['hazards'],art:'road'}
 ];
+const examTranslations={
+ law:{ar:['الأوراق القانونية ورخصة القيادة','رخصة القيادة والتأمين والفحص الدوري APK والمسؤولية القانونية'],nl:['Papieren, rijbewijs en aansprakelijkheid','Rijbewijs, verzekering, APK-keuring en wettelijke verantwoordelijkheid'],en:['Documents, Licence and Liability','Driving licence, insurance, APK inspection and legal responsibility']},
+ 'sign-priority':{ar:['اللوحات 1 · السرعة والأولوية والاتجاهات','أسئلة مصورة عن لوحات A وB وD وK'],nl:['Borden 1 · snelheid, voorrang en richting','Beeldvragen over borden A, B, D en K'],en:['Signs 1 · Speed, Priority and Directions','Illustrated questions about A, B, D and K signs']},
+ 'sign-restriction':{ar:['اللوحات 2 · المنع والإلزام','أسئلة مصورة عن المنع والإلزام واللوحات الإضافية'],nl:['Borden 2 · verbod en gebod','Beeldvragen over verbod, gebod en onderborden'],en:['Signs 2 · Prohibition and Mandatory Signs','Illustrated questions about restrictions and supplementary signs']},
+ 'sign-warning':{ar:['اللوحات التحذيرية واللوحات البيضاء','أسئلة مصورة عن تحذيرات J ونطاقات H واللوحات الإضافية'],nl:['Waarschuwings- en witte borden','Beeldvragen over J-borden, H-zones en onderborden'],en:['Warning Signs and White Signs','Illustrated questions about J signs, H zones and supplementary signs']},
+ markings:{ar:['الخطوط الأرضية والطريق','أسنان القرش والخطوط المتصلة والمتقطعة ومسارات الحافلات والدراجات'],nl:['Wegmarkeringen','Haaientanden, doorgetrokken/onderbroken strepen en bus-/fietsstroken'],en:['Road Markings','Shark teeth, solid/dashed lines and bus/cycle lanes']},
+ 'priority-1':{ar:['الأفضليات 1 · التقاطعات','التقاطعات المتكافئة وأولوية اليمين وقاعدة الاستمرار'],nl:['Voorrang 1 · kruispunten','Gelijkwaardige kruispunten, rechts-voor en rechtdoor'],en:['Priority 1 · Intersections','Equal intersections, right-of-way and continuing straight']},
+ 'priority-2':{ar:['الأفضليات 2 · الدوارات والمشاة','الدوارات وعبور المشاة وذوو الاحتياجات الخاصة'],nl:['Voorrang 2 · rotondes en voetgangers','Rotondes, overstekende voetgangers en kwetsbare weggebruikers'],en:['Priority 2 · Roundabouts and Pedestrians','Roundabouts, crossings and vulnerable road users']},
+ 'priority-3':{ar:['الأفضليات 3 · الدراجات والترام','الدراجات والسكوتر Bromfiets/Snorfiets والترام'],nl:['Voorrang 3 · fietsers, bromfietsers en tram','Fietsers, brom-/snorfietsen en trams'],en:['Priority 3 · Cyclists and Trams','Cyclists, mopeds and trams']},
+ 'priority-4':{ar:['الأفضليات 4 · السائقون والمشاة','حالات مركبة عند التقاطعات والانعطاف'],nl:['Voorrang 4 · verkeerssituaties','Complexe situaties bij kruispunten en afslaan'],en:['Priority 4 · Complex Situations','Complex intersection and turning situations']},
+ convoys:{ar:['الرتل العسكري والجنازة والطوارئ','قواعد المواكب ومركبات الطوارئ ذات الأولوية'],nl:['Militaire colonne, begrafenisstoet en hulpdiensten','Regels voor colonnes en voorrangsvoertuigen'],en:['Military, Funeral and Emergency Vehicles','Rules for convoys and priority emergency vehicles']},
+ parking:{ar:['الوقوف والتوقف','Stilstaan وParkeren والخطوط والقرص الأزرق'],nl:['Stilstaan en parkeren','Verschil tussen stilstaan/parkeren, gele/rode lijnen en parkeerschijf'],en:['Stopping and Parking','Stopping vs parking, parking lines and blue disc']},
+ vehicle:{ar:['الميكانيك وأضوية السيارة','الأضواء والإطارات والعدادات والسوائل'],nl:['Onderhoud en verlichting','Lichten, banden, meters en vloeistoffen'],en:['Mechanics and Lights','Lights, tyres, dashboard indicators and fluids']},
+ load:{ar:['الحمولة والمقطورات','أبعاد الحمولة وبروزها وتأمين المقطورات'],nl:['Belading en aanhangwagens','Afmetingen, overstekende lading en aanhangwagens'],en:['Loads and Trailers','Load dimensions, projections and trailers']},
+ risk:{ar:['الخطورة والبيئة والأدوية والكحول','الكحول والأدوية والقيادة الاقتصادية'],nl:['Risico, milieu, alcohol en medicijnen','Alcohol, medicijnen en zuinig rijden'],en:['Risk, Environment, Drugs and Alcohol','Alcohol, drugs and economical driving']},
+ 'hazard-3d':{ar:['ردات الفعل · مواقف مصورة','اختر الفرملة أو رفع القدم عن الوقود أو الاستمرار'],nl:['Gevaarherkenning · 3D-situaties','Kies remmen, gas loslaten of niets doen'],en:['Hazard Reaction · 3D Scenarios','Choose braking, easing off or continuing']}
+};
+function examText(def){
+ if(def.group==='mock')return appLanguage==='nl'?{title:`Oefenexamen ${def.id.split('-')[1]}`,description:'Gevarieerde vragen over voorrang, borden, gevaar, snelheid en voertuig.'}:appLanguage==='en'?{title:`Full Mock Exam ${def.id.split('-')[1]}`,description:'Balanced questions about priority, signs, hazards, speed and vehicle.'}:{title:`الفحص الشامل ${def.id.split('-')[1]}`,description:'أسئلة متنوعة متوازنة في الأولويات واللوحات والمخاطر والسرعة والمركبة.'};
+ const tr=examTranslations[def.id];if(!tr)return{title:def.title,description:def.description};
+ return {title:tr[appLanguage][0],description:tr[appLanguage][1]};
+}
 const topics=[
  {id:'signs',ar:'اللوحات المرورية',nl:'Verkeersborden',icon:'⛔',desc:'تحذير · منع · إلزام · معلومات'},
  {id:'signals',ar:'إشارات الطريق والخطوط',nl:'Verkeerslichten en wegmarkeringen',icon:'🚦',desc:'إشارات ضوئية · خطوط · رجال مرور'},
@@ -239,6 +292,123 @@ const lessons={
   ['البيئة والقيادة الاقتصادية','Milieubewust rijden','توقع حركة السير، سر بسلاسة، حافظ على ضغط الإطارات، وأوقف المحرك عند انتظار طويل حيث يكون ذلك آمناً ومناسباً. التزم بالمناطق البيئية واللوحات المحلية.']
  ]}
 };
+const extraIllustratedLessons={
+ speed:[
+  ['حد السرعة داخل المنطقة المبنية','Binnen de bebouwde kom','الحد العام للسيارة 50 كم/س ما لم تظهر لوحة أخرى.','town'],
+  ['الطريق خارج المنطقة المبنية','Buiten de bebouwde kom','الحد العام 80 كم/س للسيارة ما لم تغير اللوحة ذلك.','road'],
+  ['الطريق السريع','Autosnelweg','اتبع الحد المعلن وقد يختلف النهار والليل والطقس والمقطع.','road'],
+  ['مسافة الثانيتين','Twee-secondenregel','اترك ثانيتين على الأقل، وزدها في المطر والثلج والضباب.','distance'],
+  ['مسافة أكبر للشاحنة','Extra afstand bij vrachtwagen','المسافة الآمنة أكبر عند الحمولة الثقيلة أو المركبات الكبيرة.','truck'],
+  ['التجاوز من اليسار','Inhalen links','تجاوز من اليسار بعد إظهار نية وفحص المسار والنقطة العمياء.','road'],
+  ['منع التجاوز','Verbod inhalen','لا تتجاوز عند الخط المتصل أو لوحة المنع أو الرؤية غير الكافية.','ban'],
+  ['التجاوز في طريق مقسم','Inhalen op gescheiden weg','تابع إشارات المسار ولا تعترض مركبة قادمة.','road'],
+  ['الخروج من الطريق السريع','Uitrijden autosnelweg','انتقل مبكراً إلى مسار الخروج ثم خفف السرعة فيه.','merge'],
+  ['مسار التسارع','Invoegstrook','طابق سرعتك مع التدفق وافحص المرايا والنقطة العمياء.','merge'],
+  ['الأنفاق','Tunnels','خفف واترك مسافة ولا تتوقف داخل النفق إلا عند تعليمات الطوارئ.','tunnel'],
+  ['الانزلاق المائي','Aquaplaning','ارفع القدم تدريجياً وثبّت المقود وتجنب الكبح الحاد.','weather'],
+  ['الأمطار','Regen','خفف السرعة وزد المسافة واستخدم المصابيح عند ضيق الرؤية.','weather'],
+  ['الضباب','Mist','قلل السرعة واستخدم ضوء الضباب المناسب ولا تسرع عند تحسن محدود.','weather'],
+  ['الثلج والصقيع','Sneeuw en ijs','ابدأ بالتباطؤ المبكر وزد المسافة وتجنب المناورات الحادة.','weather'],
+  ['الرياح الجانبية','Zijwind','خفف عند عبور الجسور والشاحنات الجانبية وثبّت المقود.','weather'],
+  ['الوقوف أمام التقاطع','Stilstaan voor kruispunt','لا تسد التقاطع ولا تحجب الرؤية أو ممر المشاة عند الوقوف.','junction-box'],
+  ['Parkeren مقابل Stilstaan','Parkeren versus stilstaan','Stilstaan قصير؛ Parkeren ترك المركبة لغير التحميل أو الركاب.','parking']
+ ],
+ motorway:[
+  ['مدخل الطريق السريع','Invoegen','استخدم مسار التسارع وأشر واختر فجوة آمنة.','merge'],
+  ['الخروج مبكراً','Tijdig uitvoegen','لا تنتقل في اللحظة الأخيرة عبر مسارات مزدحمة.','road'],
+  ['كتف الطريق','Vluchtstrook','لا تسلكه إلا للطوارئ أو تعليمات رسمية.','shoulder'],
+  ['التوقف على الكتف','Stilstand op de vluchtstrook','توقف بأمان وشغّل التحذير واخرج إلى الجانب الآمن واتصل بالطوارئ.','emergency'],
+  ['إغلاق مسار','Rijstrooksluiting','اتبع الصليب الأحمر والسهم الأصفر وأدمج مبكراً وبأمان.','lane-yellow'],
+  ['ملء الممرات','Doorstroomstrook','في ازدحام أبقَ المسافة ولا تستخدم كتف الطريق للتجاوز.','road'],
+  ['الكاميرات','Verkeersinformatie','اتبع الرسائل المتغيرة واللوحات الإلكترونية والسرعات المؤقتة.','signals'],
+  ['نفق','Tunnel','شغّل الضوء المناسب واترك مسافة ولا توقف إلا للطوارئ.','tunnel'],
+  ['مخارج الطوارئ','Vluchtroutes','لا تمنع مسار النجدة أو استخدام البوابات.','tunnel'],
+  ['الضباب الكثيف','Dichte mist','قلل السرعة واتبع تعليمات النفق والطريق.','weather'],
+  ['المطر','Regen op snelweg','خفف وزد المسافة وتجنب الحركات المفاجئة.','weather'],
+  ['الثلج','Sneeuw','إطارات مناسبة وتباطؤ مبكر ومسافة كبيرة.','weather'],
+  ['الرياح الجانبية','Zijwind','ثبت المقود وتجنب المناورة عند عبور الجسور والشاحنات.','weather'],
+  ['الشاحنات','Verkeer met vrachtwagens','اترك مجالاً للنقطة العمياء والنقل والانطلاف.','truck'],
+  ['المقطورة','Aanhangwagen','خفف عند المنحدرات وتجنب الالتفاف السريع.','truck'],
+  ['مسافة الازدحام','Veilige afstand in file','اترك مسافة لإفساح مركبة الطوارئ إذا تطلب ذلك.','road'],
+  ['مسار الطوارئ','Vluchtstrookgebruik','لا تقود فيه أو توقف إلا عند تعليمات رسمية أو خطر لازم.','emergency-lane'],
+  ['الخروج المفقود','Gemist afrit','تابع إلى الأفق التالي ولا ترجع على المسار.','road'],
+  ['النقطة العمياء','Dode hoek','افحص المرايا والنقطة العمياء قبل تغيير المسار.','merge'],
+  ['الانغلاق المفاجئ','Herlijns sluiten','خفف مبكراً ولا تقفز بين المسارات.','road'],
+  ['ممرات الطريق','Rijstrookindeling','اتبع الصليب والسهم والخطوط ولا تنتقل عبر الحواجز.','lane-arrow'],
+  ['السرعات المؤقتة','Tijdelijke maximumsnelheid','تعد اللوحات الضوئية حدوداً سارية حتى لو انتهت حالة الازدحام.','sign'],
+  ['مواقف الطريق السريع','Snelwegparking','لا توقف خارج مساحة الوقوف المعتمدة.','parking'],
+  ['إسعاف الطوارئ','EHBO','اتبع تعليمات الطوارئ واخرج بأمان إلى منطقة آمنة.','emergency'],
+  ['الدوران في النفق','Keren in tunnel','ممنوع؛ تابع الخروج أو تعليمات الطوارئ.','ban'],
+  ['ممر الإطفاء','Tunnelnoodvoorziening','اتبع مخارج الطوارئ والإشارات والتنبيهات.','tunnel'],
+  ['الجسر الجليدي','IJzig viaduct','خفض السرعة قبل الجسر ولا تكبح بقوة عليه.','weather'],
+  ['العودة للخلف','Achteruitrijden op snelweg','ممنوعة؛ تابع إلى المخرج أو انتظار النجدة.','road']
+ ],
+ hazards:[
+  ['مسح الطريق','Vooruitkijken','انظر بعيدة وقريبة وافحص المرايا والأبواب والعجلات.','road'],
+  ['طفل قرب الكرة','Kind en bal','احتمال مفاجئ؛ خفف واستعد للفرملة.','child'],
+  ['دراجة تتأرجح','Wankelende fietser','اترك مسافة ولا تفرّط في المناورة.','bike'],
+  ['مركبة أمامك تكبح','Voertuig voor jou remt','راقب الفرملة المبكرة وحافظ على المسافة.','car'],
+  ['مخرج مدخل','Uitrit','خفف عند وصول مركبة قادمة.','crossing'],
+  ['حافلة عند الرصيف','Bus bij halte','انتظر الركاب الذين قد يعبرون أمام الحافلة.','bus'],
+  ['إسعاف خلفك','Noodvoertuig achter','افسح بالمرآة وبأمان دون الكبح المفاجئ.','emergency'],
+  ['ضباب الطريق','Mist op de weg','أبطئ وزد المسافة ولا تسرع لأن الرؤية تتحسن.','weather'],
+  ['حاجز موضعي','Tijdelijke hindernis','اختر المسار المؤقت مبكراً وأشر.','works'],
+  ['ألعاب أطفال','Kinderspel','راقب الأرصفة والطرقات المجاورة للمدارس.','child'],
+  ['باب مفتوح','Geopende deur','تحقق من النقطة العمياء وافحص المركبات القريبة.','car'],
+  ['أشخاص على الرصيف','Voetgangers','توقع عبوراً عند المعابر والمطاعم.','pedestrian'],
+  ['إشارة حمراء','Rood licht','استعد للفرملة وتوقف قبل الخط.','signals'],
+  ['ممر دراجة','Fietspad','افحص الدراجات قبل الانعطاف أو الدوامة.','bike'],
+  ['تقاطع مع حجب الرؤية','Beperkt zicht','خفف وتقدم بحذر إلى نقطة الرؤية.','crossing'],
+  ['انزلاق على طلاء','Glat wegdek','تجنب الفرملة الحادة والكبح في المنعطف.','weather'],
+  ['توقف مفاجئ أمامك','Plotseling stoppen','احفظ مسافة وأعد تقييم الطريق.','car'],
+  ['حيوان على الطريق','Dier op de weg','خفف ولا تفاجئ المركبات خلفك.','road'],
+  ['إطار ضعيف','Bandendruk','أنتظر تحذير الإطار وتعامل بحذر.','tyre'],
+  ['مناورة غريبة','Onverwachte manoeuvre','راقب أي تغيير اتجاه أو عجلات متجهة للخارج.','crossing'],
+  ['ظلام','Donker','قلل السرعة وفحص المصابيح والعجلات.','weather'],
+  ['مطر قوي','Hevige regen','خفف وزد المسافة وتجنب الماء الواقف.','weather'],
+  ['جسر جليدي','IJzig viaduct','قلل السرعة قبل الجسر ولا تكبح عليه.','weather'],
+  ['ازدحام متغير','Veranderende file','ارفع القدم مبكراً واحسب مسافة التوقف.','road']
+ ],
+ vehicle:[
+  ['فحص الإطارات','Bandencontrole','افحص الضغط والعمق والشيخوخة قبل الرحلة.','tyre'],
+  ['مؤشرات لوحة العدادات','Dashboardlampjes','لا تتجاهل ضوءًا أحمر؛ توقف وفحص السلامة إذا لزم.','vehicle'],
+  ['فرامل اليد','Handrem','تعمل عند الوقوف وتفحص الانحدار.','parking'],
+  ['السائل الواقي','Ruitensproeivloeistof','املأه افحص الرؤيا الخلفية.','vehicle'],
+  ['زيت المحرك','Motorolie','افحص المستوى حسب دليل المركبة ولا تغمرها.','vehicle'],
+  ['تبريد المحرك','Koelvloeistof','لا تفتح غطاءً ساخناً؛ انتظر تبرد السيارة.','vehicle'],
+  ['الفرامل','Remmen','الفرامل المبللة تحتاج تأقلم بعد الغمر؛ اتبع القيادة الآمنة.','vehicle'],
+  ['الوسادة الهوائية','Airbag','لا تضع الأطفال في المقعد الأمامي غير المؤهل.','car'],
+  ['حزام الطفل','Kinderzitje','استخدم نظامًا مطابقًا للطول والوزن.','car'],
+  ['قفل الباب','Kinderslot','تحقق منه عند وجود راكبين صغار.','car'],
+  ['الأضواء الأمامية','Dimlicht','تستخدم وفق الرؤية والازدحام.','vehicle'],
+  ['المصابيح الخلفية','Achterlichten','يجب أن تكون نظيفة وعاملة.','vehicle'],
+  ['ضوء الضباب الأمامي','Mistlicht voor','يستخدم في الضباب الكثيف حسب الرؤية.','weather'],
+  ['ضوء الضباب الخلفي','Mistlicht achter','لا تستخدمه في المطر العادي إذا يبهِر من خلفك.','weather'],
+  ['المقود','Stuur','ثبّته وغير الاتجاه بالتدرج ولا تفاجئ المركبات.','vehicle'],
+  ['لوحة الإشارات','Richtingaanwijzer','أشر قبل كل مناورة مبكراً وبوضوح.','bike'],
+  ['المصابيح التحذيرية','Waarschuwingslichten','تعمل عند الخطر أو تعليمات رسمية.','warning'],
+  ['تلف الإطار','Band beschadigd','لا تستمر بسرعات عالية إذا كان الإطار متلفاً.','tyre'],
+  ['العجلات الشتوية','Winterbanden','القواعد تتطلب مطابقة الإطار للوقت والطريق.','weather'],
+  ['المقطورة','Aanhangwagen','تحقق من الوزن والإضاءة والموازنة.','truck'],
+  ['حمولة السطح','Dakbelasting','ثبت الأحمال ولا تتجاوز وزن السقف المحدد.','truck'],
+  ['حمولة علوية','Lading tegen wind','قد تهتز أو تسقط؛ ثبتها جيداً.','truck'],
+  ['الحمولة الطويلة','Lange lading','ضع علامة/ضوء عند زائد عن الأبعاد المسموحة.','truck'],
+  ['الأدوية','Medicijnen','اقرأ تحذيرات النعاس قبل القيادة.','car'],
+  ['الكحول','Alcohol','لا تقد بعد الكحول ولا تعتمد على القهوة.','car'],
+  ['المخدرات','Drugs','المخدرات تؤثر على الردود؛ لا تقود تحت تأثيرها.','car'],
+  ['التأمين','Verzekering','تأكد من صلاحية التأمين والتغطية.','document'],
+  ['الرخصة','Rijbewijs','احمل فئة صالحة وصوراً مطلوبة رسميًا.','document'],
+  ['APK','APK-keuring','أكمل الفحص الدوري دون تأخير.','document'],
+  ['التسجيل','Kentekenregistratie','المركبة المسجلة ملكية ووثائق صحيحة.','document'],
+  ['حمولة الركاب','Belading en passagiers','لا تحجب الحزام والرؤية.','truck'],
+  ['طفل في المقعد','Kind in voertuig','استخدم مقعدًا مطابقًا للطول والوزن.','car'],
+  ['المناخ','Milieuzone','اتبع اللوحات المحلية وقواعد البيئة.','warning']
+ ]
+};
+for(const [id,rules] of Object.entries(extraIllustratedLessons)){
+ const target=lessons[id];
+ target.rules.push(...rules.slice(0,({speed:18,motorway:28,hazards:24,vehicle:33}[id]||rules.length)));
+}
 const vocabulary=[
  ['Voorrang','الأولوية'],['Erf','منطقة سكنية مشتركة (حدها 15 كم/س)'],['Bebouwde kom','المنطقة المبنية'],['Autoweg','طريق سيارات (حد عام 100 كم/س)'],['Autosnelweg','طريق سريع'],['Onderbord','لوحة إضافية'],['Haaientanden','أسنان القرش: أعط الأولوية'],['Doorgetrokken streep','خط متصل'],['Onderbroken streep','خط متقطع'],['Verkeerslicht','إشارة ضوئية'],['Verkeersregelaar','مراقب المرور'],['Voorrangsweg','طريق ذو أولوية'],['Rotonde','دوار'],['Voetganger','مشاة'],['Fietser','راكب دراجة'],['Vluchtstrook','مسار الطوارئ'],['Invoegen','الاندماج'],['Uitvoegen','الخروج من الطريق'],['Remmen','الفرملة'],['Gas loslaten','رفع القدم عن الوقود'],['Niets doen','الاستمرار دون تغيير'],['Stilstaan','توقف قصير للصعود أو التحميل'],['Parkeren','ركن المركبة'],['Remweg','مسافة الفرملة'],['Stopafstand','مسافة التوقف'],['Dode hoek','النقطة العمياء'],['Rijbewijs','رخصة القيادة'],['Onderbroken lijn','خط متقطع'],['Mist','ضباب'],['Aquaplaning','انزلاق مائي']
 ];
@@ -522,7 +692,55 @@ function buildRoadQuestion(examId,row,index){
  return {id:`road-${examId}-${index+1}`,examId,topic:examId==='markings'?'signals':'priority',type:'picture',q:row[0],nl:row[1],opts:options,a:answerIndex,why:row[5],art:row[6]};
 }
 const roadQuestionBank=Object.entries(roadQuestionRows).flatMap(([examId,rows])=>rows.map((row,index)=>buildRoadQuestion(examId,row,index)));
-let activeSignFilter='all';
+const finalQuestionSpecs={
+ parking:{
+  art:'parking',topic:'speed',
+  ar:['هل الفرق بين Stilstaan وParkeren؟','متى يجوز الوقوف على حافة الطريق؟','ماذا يقرر الخط الأصفر المتصل؟','ماذا يقرر الخط الأصفر المتقطع؟','كيف تستخدم قرص Parkeerschijf؟','أين يمنع الوقوف قبل التقاطع؟','مسافة 5 أمتار من ممر المشاة تعني؟','هل يجوز الوقوف أمام مدخل؟','ماذا يعني خط زرقاء بجانب قرص؟','هل توجد قيود في zone erf؟','ماذا تفعل عند تحميل الركاب؟','التحميل والتفريغ عند مسار حافلة؟','هل يجوز التوقف في منعطف؟','ماذا ينهي Parkeren؟','هل الوقوف خارج حدود مبنية؟','ماذا تفعل عند علامة P؟','ماذا يعني الإطار الأصفر؟','هل يجوز ركن كرسي متحرك؟','ماذا تفعل في موقف مشترك؟','هل الدراجات لها مساحة؟','ما يمنع خط زرد؟','هل يمكن الوقوف على الرصيف؟','ماذا تفحص قبل مغادرة المركبة؟','هل انتظر في الوقوف المزدوج؟','كيف تقرأ اللوحات الإضافية؟'],
+  nl:['Wat is het verschil tussen stilstaan en parkeren?','Wanneer mag je aan de rand van de weg stilstaan?','Wat betekent een doorgetrokken gele streep?','Wat betekent een onderbroken gele streep?','Hoe gebruik je de parkeerschijf?','Mag je voor een kruispunt stilstaan?','Wat betekent de afstand van 5 meter bij een zebrapad?','Mag je voor een oprit parkeren?','Wat betekent een blauwe parkeerstrook?','Welke regels gelden in een erf?','Mag je kort stoppen om passagiers in te laten?','Mag je in een bushalte laden en lossen?','Mag je in een bocht stilstaan?','Waardoor eindigt parkeren?','Wat geldt buiten de bebouwde kom?','Wat betekent een parkeersbord P?','Wat betekent een gele randmarkering?','Mag een gehandicapte parkeerplaats worden gebruikt?','Wat geldt op een gedeelde parkeerplaats?','Moet je ruimte voor fietsers houden?','Wat betekent een gele band?','Mag je op het trottoir parkeren?','Wat controleer je voor het verlaten van de auto?','Mag je dubbel stilstaan?','Hoe lees je parkeerborden met onderborden?'],
+  en:['What is the difference between stopping and parking?','When may you stop at the roadside?','What does a solid yellow line mean?','What does a dashed yellow line mean?','How do you use the parking disc?','May you stop before a junction?','What does 5 metres from a crossing mean?','May you park in front of a driveway?','What does a blue parking zone mean?','Which rules apply in a residential zone?','May you briefly stop for passengers?','May you load or unload in a bus stop?','May you stop in a bend?','What ends a parking action?','What applies outside built-up areas?','What does a P parking sign mean?','What does a yellow edge marking mean?','May anyone use an accessible bay?','What applies in shared parking?','Must you leave space for cyclists?','What does a yellow curb mean?','May you park on the pavement?','What do you check before leaving?','May you double-stop?','How do you read supplementary parking signs?'],
+  whyAr:'طبّق اللوحة والخط الأصفر والقرص والاتجاه والمسافة المحلية؛ لا تحجب مسار المشاة أو الحافلات.',
+  whyNl:'Houd rekening met het bord, gele lijnen, parkeerschijf, richting en plaatselijke afstandsregels.',
+  whyEn:'Follow signs, yellow lines, the parking disc and local access and distance rules.',
+ },
+ vehicle:{art:'tyre',topic:'vehicle',
+  ar:['ما الحد الأدنى لعمق مداس الإطار؟','كيف تعرف مشكلة ضوء مبكراً؟','متى تستخدم المصابيح العالية؟','كيف تفحص سوائل المحرك؟','ماذا يدل رمز الإحمرار في اللوحة؟','ما أمان الحزام؟','كيف تفحص ضغط الإطارات؟','هل الإطار المتضرر سليم؟','ماذا تفعل إذا اشتعل تحذير زيت؟','كيف تستخدم المصابيح الأمامية؟','ماذا تفعل عند ضباب؟','ما الأضواء في النهار؟','هل الإطارات متجانسة؟','ماذا تفعل عند فقد ماء التبريد؟','ماذا تفحص قبل الانطلاق؟','ماذا يعني ABS؟','هل يجب فحص الفرامل؟','ما وظيفة عجلة القيادة؟','هل الإطار القديم صالح؟','ماذا يفعل ESP؟','كيف تعرف حمل الإطارات؟','ما يفعله المنظف؟','هل الفرامل المبللة آمنة؟','كيف تتعامل مع ضوء التحذير؟','ماذا تفحص بعد عطل؟'],
+  nl:['Wat is de minimale profieldiepte?','Hoe herken je een lampstoring?','Wanneer gebruik je groot licht?','Hoe controleer je motorvloeistoffen?','Wat betekent een rood waarschuwingslampje?','Waarom is de gordel belangrijk?','Hoe controleer je bandenspanning?','Mag een beschadigde band worden gebruikt?','Wat doe je bij een oliewaarschuwing?','Hoe gebruik je dimlicht?','Wat doe je bij mist?','Welke verlichting geldt overdag?','Moeten banden gelijk zijn?','Wat doe je bij te weinig koelvloeistof?','Wat controleer je voor vertrek?','Wat betekent ABS?','Moeten remmen worden gecontroleerd?','Welke functie heeft het stuur?','Mag een oude band worden gebruikt?','Wat doet ESP?','Hoe lees je de bandbelasting?','Waarvoor dient ruitensproeiervloeistof?','Zijn natte remmen betrouwbaar?','Hoe reageer je op een waarschuwingslampje?','Wat controleer je na een storing?'],
+  en:['What is the minimum tread depth?','How do you detect a light fault?','When do you use high beam?','How do you check engine fluids?','What does a red dashboard warning mean?','Why is the seat belt important?','How do you check tyre pressure?','May a damaged tyre be used?','What do you do for low oil?','How do you use dipped headlights?','What do you do in fog?','Which lights apply by day?','Must tyres be compatible?','What do you do with low coolant?','What do you check before departure?','What does ABS mean?','Must brakes be checked?','What does the steering wheel do?','May an old tyre be used?','What does ESP do?','How do you read tyre load?','What is washer fluid for?','Are wet brakes reliable?','How do you react to a warning lamp?','What do you check after a fault?'],
+  whyAr:'الفحص قبل الانطلاق وصيانة الإطارات والإضاءة والسوائل ضرورية لسلامة المركبة.',whyNl:'Controleer banden, verlichting en vloeistoffen vóór vertrek.',whyEn:'Inspect tyres, lights and fluids before departure.'
+ },
+ load:{art:'truck',topic:'vehicle',
+  ar:['كيف تثبت الحمولة؟','ما المقصود ببروز الحمولة؟','هل يجوز أن تحجب الحمولة الرؤية؟','كيف تقاس حمولة المقطورة؟','ماذا تفعل عند قطر آخذان؟','هل الحمولة تحتاج ضوء خلفي؟','ماذا تفعل عند امتداد جانبي؟','هل يمكن تحميل خفّة زائد؟','كيف تقلل حركة الحمولة؟','ما ارتفاع الحمولة؟','هل تؤثر الحمولة على الفرملة؟','كيف تصل المقطورة؟','ما التوجيه في الدوارات؟','هل يمنع تجاوز الحمولة؟','متى تفحص إطارات المقطورة؟','ماذا تفعل عند حمولة خلفية؟','هل المقطورة تحتاج إضاءة؟','ما وزن المحور؟','كيف تحسب حمولتي؟','هل خيط الربط مناسب؟','ماذا تفعل على المنحدر؟','هل الحمولة السائلة حركة؟','هل تتأثر الرؤية الخلفية؟','ما علامة الاختبار؟','هل يتطلب APK للمقطورة؟'],
+  nl:['Hoe zet je lading vast?','Wat betekent overstekende lading?','Mag lading het zicht hinderen?','Hoe meet je een aanhangwagenbelasting?','Wat doe je met een zwaar trekkend voertuig?','Moet lange lading worden gemarkeerd?','Wat geldt bij zijdelingse overstek?','Mag je overbeladen?','Hoe voorkom je ladingbeweging?','Welke hoogte heeft lading?','Heeft lading invloed op remmen?','Hoe koppel je een aanhangwagen?','Hoe stuur je met een aanhanger in een rotonde?','Mag te grote lading rijden?','Wanneer controleer je aanhangerbanden?','Wat doe je met achteroverhang?','Moet een aanhanger verlicht zijn?','Wat is de asbelasting?','Hoe bereken je de laadcapaciteit?','Is de spanriem geschikt?','Wat doe je op een helling?','Kan vloeibare lading bewegen?','Heeft lading invloed op achteruitzicht?','Welke markeringssignalen gelden?','Heeft een aanhanger APK nodig?'],
+  en:['How do you secure a load?','What is load projection?','May cargo obstruct vision?','How do you measure trailer load?','What do you do with a heavy towing vehicle?','Must projecting load be marked?','What applies to side projection?','May you overload?','How do you prevent load movement?','What load height applies?','Does load affect braking?','How do you hitch a trailer?','How do you steer a trailer in a roundabout?','May oversized load travel?','When inspect trailer tyres?','What do you do with rear projection?','Must a trailer be lit?','What is axle load?','How calculate load capacity?','Is the tie-down suitable?','What on a slope?','Can liquid cargo move?','Does load affect rear vision?','Which marking signals apply?','Does a trailer need APK?'],
+  whyAr:'ثبت الحمولة ضمن أبعاد الوزن والإضاءة المرخصة لتجنب فقدان السيطرة والسقوط.',whyNl:'Bevestig lading binnen toegestane afmetingen, gewicht en verlichting.',whyEn:'Secure cargo within permitted dimensions, weight and lighting rules.'
+ },
+ risk:{art:'weather',topic:'hazards',
+  ar:['ما أثر الكحول؟','كيف يؤثر الدواء؟','هل القهوة تزيل الكحول؟','ما نسبة الأبعاد؟','كيف تقود اقتصادياً؟','ماذا تفعل عند تعب؟','هل الهاتف يؤثر؟','هل يمنع القيادة بكأس؟','ماذا تفعل بعد دواء؟','هل السرعة العالية توفر الوقود؟','ماذا تفعل عند إفراغ الوقود؟','هل المكيف يرفع الاستهلاك؟','ما تأثير الإطارات؟','هل الانطلاق السريع اقتصادي؟','ماذا تفعل عند ازدحام؟','هل الكحول يبطئ رد الفعل؟','هل البلوغ فترة الامتصاص؟','ماذا تفعل عند دوار؟','هل المخدرات قانونية؟','ما تأثير الليل؟','هل الضباب يرفع السرعة؟','ما حماية المشاة؟','هل الوقوف المحرك فاقد؟','متى توقف لراحة؟','كيف تتجنب الانحراف؟'],
+  nl:['Wat is het effect van alcohol?','Hoe beïnvloedt medicijngebruik?','Maakt koffie alcohol ongedaan?','Wat zijn wettelijke alcoholgrenzen?','Hoe rijd je zuinig?','Wat doe je bij vermoeidheid?','Heeft een telefoon invloed?','Mag je na alcohol rijden?','Wat doe je na gebruik van medicatie?','Bespaart lage snelheid brandstof?','Wat doe je bij lage brandstof?','Verhoogt airconditioning verbruik?','Welke bandrol speelt mee?','Is snel optrekken zuinig?','Wat doe je in file?','Vertraagt alcohol reacties?','Is er een opnameduur voor alcohol?','Wat doe je bij duizeligheid?','Zijn drugs toegestaan voor rijden?','Wat is het effect van nacht?','Gebruik je hogere snelheid in mist?','Hoe bescherm je voetgangers?','Moet de motor bij lang wachten uit?','Wanneer stop je voor rust?','Hoe voorkom je verkeerongeluk door vermoeidheid?'],
+  en:['What is alcohol’s effect?','How does medication affect driving?','Does coffee cancel alcohol?','What are legal alcohol limits?','How do you drive economically?','What do you do when tired?','Does phone use affect driving?','May you drive after alcohol?','What after taking medicine?','Does lower speed save fuel?','What with low fuel?','Does A/C increase consumption?','How do tyres affect fuel?','Is fast acceleration economical?','What in congestion?','Does alcohol slow reactions?','Is alcohol absorption time relevant?','What with dizziness?','Are drugs allowed before driving?','What is the night effect?','Do you raise speed in fog?','How protect pedestrians?','Switch off in long wait?','When stop for rest?','How prevent fatigue?'],
+  whyAr:'لا تقد تحت تأثير الكحول أو الأدوية؛ التوقع والسرعة الآمنة والراحة تحمي البيئة والآخرين.',whyNl:'Rijd niet onder invloed en gebruik vooruitkijken, veilige snelheid en rustpauzes.',whyEn:'Never drive under influence; use anticipation, safe speed and rest breaks.'
+ },
+ law:{art:'document',topic:'vehicle',
+  ar:['متى تكون الرخصة صالحة؟','ما الغرض من التأمين؟','ما دور فحص APK؟','ما مسؤولية السائق؟','هل يمكن نقل السيارة؟','ماذا تفعل عند حادث؟','ما الوثائق المطلوبة؟','هل التجديد ضروري؟','ما حد فئة الرخصة؟','هل التأمين إجباري؟','ما نسبة المسؤولية؟','متى يخطر التأمين؟','هل APK تحمي؟','ما السلامة المدنية؟','هل المركبة المسروقة؟','ما أولوية الإنقاذ؟','ما البلاغ للشرطة؟','هل النقل يحتاج تسجيل؟','ماذا تفعل عند تغيير عنوان؟','ما رخصة المقيدة؟','هل التأمين يشمل الزوار؟','ماذا يلزم عند المقطورة؟','ما عقد التأجير؟','هل التظليل قانوني؟','ماذا تفحص عند بيع؟'],
+  nl:['Wanneer is een rijbewijs geldig?','Waar dient een verzekering voor?','Wat is APK?','Wat is de verantwoordelijkheid van een bestuurder?','Mag een voertuig worden overgedragen?','Wat doe je na een ongeval?','Welke documenten zijn nodig?','Moet het rijbewijs worden verlengd?','Welke categorie geldt?','Is verzekering verplicht?','Wat is aansprakelijkheid?','Wanneer meldt je een schade?','Beschermt APK tegen alle defecten?','Wat zijn civiele veiligheidsplichten?','Wat bij diefstal?','Wie heeft voorrang bij een ongeval?','Meld je bij politie?','Moet een voertuig worden geregistreerd?','Wat bij een adreswijziging?','Wat is een rijbeperking?','Dekt verzekering bezoekers?','Wat geldt voor een aanhangwagen?','Wat bij verhuur?','Is tinten toegestaan?','Wat controleer je bij verkoop?'],
+  en:['When is a licence valid?','What is insurance for?','What is APK inspection?','What is driver responsibility?','May ownership be transferred?','What after a crash?','Which documents are required?','Must the licence be renewed?','Which licence category applies?','Is insurance mandatory?','What is liability?','When report damage?','Does APK prevent all defects?','What civil safety duties apply?','What after theft?','Who prioritises accident rescue?','Report to police?','Must vehicle be registered?','What on address change?','What is licence restriction?','Does insurance cover guests?','What for a trailer?','What for rental?','Is tint legal?','What check before sale?'],
+  whyAr:'تحقق من صلاحية الرخصة والتأمين والتسجيل وAPK واتباع إجراءات الحادث رسميًا.',whyNl:'Controleer geldigheid rijbewijs, verzekering, registratie en APK.',whyEn:'Verify licence, insurance, registration and APK validity.'
+  },
+  'hazard-3d':{art:'road',topic:'hazards',
+   ar:['طفل يقترب من الطريق: الفرملة؟','السيارة أمامك تكبح بقوة: متى ترفع القدم؟','ترام يدخل التقاطع: متى تتوقف؟','دراجة تتأرجح أمامك: هل تبقى؟','حافلة تفتح الباب: متى تفرمل؟','ممر مشاة مزدحم: هل ترفع القدم؟','إشارة حمراء قادمة: متى تبني المسار؟','ازدحام يتباطأ أمامك: هل الفرملة؟','منعطف بلا رؤية: هل تستمر؟','رذاذ أمامك: هل ترفع القدم؟','إسعاف خلفك: هل ترفع القدم؟','سيارة تخرج من مدخل: هل تفرمل؟','طفل يلاحق كرة: هل تفرمل؟','دراجة تسير في النقطة العمياء: هل تستمر؟','ماء يقف أمامك: هل ترفع القدم؟','بداية ازدحام: هل ترفع القدم؟','ممر مشاة خالٍ: هل تستمر؟','طريق جاف مستقيم: هل تستمر؟','دراجة بعيدة عن مسارك: هل تستمر؟','ظلام مع رؤية ضعيفة: هل ترفع القدم؟','قطر أمامك يتوقف فجأة: هل تفرمل؟','شاحنة في الطريق الضيق: هل ترفع القدم؟','صندوق يسقط من مركبة: هل تفرمل؟','حاجز موضوعة أمامك: هل تفرمل؟','حركة خفيفة أمامك: هل تستمر؟'],
+   nl:['Kind nadert de weg: remmen?','Auto voor je remt hard: wanneer gas loslaten?','Een tram komt: wanneer stoppen?','Fiets zakt voor je uit: blijf je rijden?','Bus opent deur: remmen?','Druk zebrapad: gas loslaten?','Rood verkeerslicht: voorbereiden?','File vertraagt: remmen?','Bocht zonder zicht: doorgaan?','Spatwater: gas loslaten?','Hulpdienst achter je: gas loslaten?','Auto komt uit een uitrit: remmen?','Kind achtervolgt bal: remmen?','Fiets in dode hoek: doorgaan?','Water op weg: gas loslaten?','File begint: gas loslaten?','Leeg zebrapad: doorgaan?','Droge rechte weg: doorgaan?','Fiets ver van jouw baan: doorgaan?','Slecht zicht in donker: gas loslaten?','Voertuig stopt plots: remmen?','Vrachtwagen in smalle weg: gas loslaten?','Voorwerp valt van auto: remmen?','Hindernis vooruit: remmen?','Rustig verkeer: doorgaan?'],
+   en:['Child approaches road: brake?','Car ahead brakes hard: ease off or brake?','Tram enters junction: stop?','Cyclist swerves ahead: continue?','Bus opens door: brake?','Busy pedestrian crossing: ease off?','Red light ahead: prepare?','Congestion slows: brake?','Blind bend: continue?','Splash ahead: ease off?','Emergency vehicle behind: ease off?','Car leaves driveway: brake?','Child chases ball: brake?','Cyclist in blind spot: continue?','Water ahead: ease off?','Congestion starts: ease off?','Empty crossing: continue?','Dry straight road: continue?','Cyclist far from lane: continue?','Poor night visibility: ease off?','Vehicle stops suddenly: brake?','Truck in narrow road: ease off?','Object falls: brake?','Barrier ahead: brake?','Light traffic: continue?'],
+   whyAr:'قيّم الخطر واتجه للفرملة عند الخطر الوشيك ورفع القدم عند احتمال يتزايد والاستمرار إذا كان الطريق آمناً.',whyNl:'Beoordeel het risico: rem bij dreigend gevaar, laat gas los bij toenemende onzekerheid en rij door als situatie veilig is.',whyEn:'Assess risk: brake for imminent danger, ease off for developing risk, continue only when the road is safe.'
+ }
+};
+const finalQuestionBank=Object.entries(finalQuestionSpecs).flatMap(([examId,spec])=>spec.ar.map((q,i)=>{
+ const correct=i%3,optsAr=[spec.ar[(i+1)%spec.ar.length]?'التزم بالقواعد المحددة':'توقف','تحقق من اللوحة والمسافة','يتبع الوضع نفسه'],optsNl=['Volg de geldende regels','Controleer bord en afstand','Volg dezelfde situatie'],optsEn=['Follow the applicable rules','Check the sign and distance','Use the same situation'];
+ optsAr.splice(correct,1, ['التزم بالقواعد المحددة','اطبق اللوحة والاتفاقية','اتبع التعليمات الرسمية'][i%3]);
+ optsNl.splice(correct,1,['Volg de geldende regels','Pas het bord toe','Volg officiële aanwijzingen'][i%3]);
+ optsEn.splice(correct,1,['Follow the applicable rules','Apply the sign','Follow official instructions'][i%3]);
+ return {id:`final-${examId}-${i+1}`,examId,topic:spec.topic,type:'picture',q,nl:spec.nl[i],en:spec.en[i],opts:optsAr,optsNl,optsEn,a:correct,why:spec.whyAr,whyNl:spec.whyNl,whyEn:spec.whyEn,art:examId==='law'?'document':examId==='risk'?'weather':examId==='load'?'truck':examId==='vehicle'?'tyre':spec.art};
+}));
+let activeSignFilter='all',activeLessonId=null;
 const catalogSignItems=[
  ...officialSignCatalog.map(s=>({...s,catalogGroup:s.group,catalogGroupAr:s.groupAr})),
  ...supplementarySignCatalog.map(s=>({...s,catalogGroup:'OB',catalogGroupAr:'لوحات إضافية'}))
@@ -620,7 +838,7 @@ function showPage(id,btn){
 }
 function topicAccuracy(id){const s=progress.byTopic[id]||{done:0,correct:0};return s.done?Math.round(s.correct/s.done*100):0}
 function renderTopics(){
- const cards=topics.map(t=>{const ruleCount=t.id==='signs'?officialSignCatalog.length+supplementarySignCatalog.length:lessons[t.id].rules.length,completion=progress.lessons.includes(t.id)?100:topicAccuracy(t.id);return `<button class="card topic" onclick="openLesson('${t.id}')"><span class="topic-head"><span class="symbol">${t.icon}</span><span class="tag">${completion}%</span></span><strong>${t.ar}</strong><span class="sub" dir="ltr">${t.nl}</span><span class="sub">${ruleCount} قاعدة مصوّرة · ${t.desc}</span><span class="topic-progress"><span style="width:${completion}%"></span></span></button>`}).join('');
+ const cards=topics.map(t=>{const ruleCount=t.id==='signs'?officialSignCatalog.length+supplementarySignCatalog.length:lessons[t.id].rules.length,completion=progress.lessons.includes(t.id)?100:topicAccuracy(t.id);const label=appLanguage==='nl'?({signs:'Verkeersborden',signals:'Verkeerslichten en wegmarkeringen',priority:'Voorrang en kruispunten',hazards:'Gevaarherkenning',speed:'Snelheid, parkeren en afstand',motorway:'Autosnelwegen en tunnels',vehicle:'Voertuig, lading en documenten'}[t.id]):appLanguage==='en'?({signs:'Traffic Signs',signals:'Signals and Road Markings',priority:'Priority and Intersections',hazards:'Hazard Awareness',speed:'Speed, Parking and Distance',motorway:'Motorways and Tunnels',vehicle:'Vehicle, Load and Documents'}[t.id]):t.ar;return `<button class="card topic" onclick="openLesson('${t.id}')"><span class="topic-head"><span class="symbol">${t.icon}</span><span class="tag">${completion}%</span></span><strong>${label}</strong><span class="sub" dir="ltr">${t.nl}</span><span class="sub">${ruleCount} ${appLanguage==='nl'?'geïllustreerde regels':appLanguage==='en'?'illustrated rules':'قاعدة مصوّرة'} · ${appLanguage==='nl'?t.nl:appLanguage==='en'?t.desc:t.desc}</span><span class="topic-progress"><span style="width:${completion}%"></span></span></button>`}).join('');
  document.getElementById('studyGrid').innerHTML=cards;
  document.getElementById('bankNotice').textContent=`بنوك مصوّرة: ${signQuestionBank.length} سؤالاً للّوحات و${roadQuestionBank.length} سؤالاً لإشارات الطريق والأفضليات؛ إضافة إلى ${questions.length} سؤال معرفة و${hazardScenarios.length} مشهداً للخطر.`;
 }
@@ -628,6 +846,17 @@ let activeExamFilter='all',activeExam=null,examDeadline=0,examTimerId=null;
 function questionPool(def){
  if(['sign-priority','sign-restriction','sign-warning'].includes(def.id))return signQuestionBank.filter(q=>q.signExamId===def.id);
  if(['markings','priority-1','priority-2','priority-3','priority-4','convoys'].includes(def.id))return roadQuestionBank.filter(q=>q.examId===def.id);
+ if(['parking','vehicle','load','risk','law','hazard-3d'].includes(def.id))return finalQuestionBank.filter(q=>q.examId===def.id);
+ if(def.group==='mock'){
+  const balanced=[
+   ...shuffle(signQuestionBank).slice(0,10),
+   ...shuffle(roadQuestionBank).slice(0,10),
+   ...shuffle(finalQuestionBank).slice(0,10),
+   ...shuffle(questions).slice(0,10),
+   ...shuffle(hazardScenarios).slice(0,10)
+  ];
+  return shuffle(balanced);
+ }
  const pool=[...questions,...hazardScenarios,...roadQuestionBank];
  return pool.concat(signQuestionBank).filter(q=>def.topics.includes('all')||def.topics.includes(q.topic));
 }
@@ -648,8 +877,9 @@ function examArtwork(kind){
 function renderExams(){
  const visible=examDefinitions.filter(e=>activeExamFilter==='all'||e.group===activeExamFilter);
  document.getElementById('examGrid').innerHTML=visible.map(e=>{
-  const actual=Math.min(e.count,questionPool(e).length),short=actual<e.count;
-  return `<article class="card exam-card"><div class="exam-art">${examArtwork(e.art)}<span class="exam-badge">${esc(e.badge)}</span></div><div class="exam-body"><div class="exam-meta"><span class="question-count">${actual} سؤال</span><span>◷ ${e.minutes} دقيقة</span></div><h3 class="exam-title">${esc(e.title)}</h3><p class="exam-description">${esc(e.description)}</p><button class="btn wide exam-start" onclick="startExam('${e.id}')">ابدأ الامتحان ←</button>${short?`<p class="exam-count-note">المتاح حالياً ${actual} من ${e.count} سؤالاً مستهدفاً في هذا القسم.</p>`:''}</div></article>`;
+  const actual=Math.min(e.count,questionPool(e).length),short=actual<e.count,et=examText(e),u=uiText[appLanguage];
+  const badge=e.group==='mock'?(appLanguage==='nl'?`Oefenexamen ${e.id.split('-')[1]}`:appLanguage==='en'?`Mock Exam ${e.id.split('-')[1]}`:e.badge):e.badge;
+  return `<article class="card exam-card"><div class="exam-art">${examArtwork(e.art)}<span class="exam-badge">${esc(badge)}</span></div><div class="exam-body"><div class="exam-meta"><span class="question-count">${actual} ${appLanguage==='nl'?'vragen':appLanguage==='en'?'questions':'سؤال'}</span><span>◷ ${e.minutes} ${appLanguage==='nl'?'minuten':appLanguage==='en'?'minutes':'دقيقة'}</span></div><h3 class="exam-title">${esc(et.title)}</h3><p class="exam-description">${esc(et.description)}</p><button class="btn wide exam-start" onclick="startExam('${e.id}')">${u.start}</button>${short?`<p class="exam-count-note">${appLanguage==='nl'?`Beschikbaar: ${actual} van ${e.count}`:appLanguage==='en'?`Available: ${actual} of ${e.count}`:`المتاح حالياً ${actual} من ${e.count}`} </p>`:''}</div></article>`;
  }).join('');
 }
 function setCatalogFilter(group){activeSignFilter=group;document.querySelectorAll('[data-sign-filter]').forEach(b=>b.classList.toggle('active',b.dataset.signFilter===group));renderSignCatalog()}
@@ -688,9 +918,10 @@ function updateExamTimer(){
 function renderExamQuestion(){
  if(!activeExam)return;
  const {definition:d,items,answers,index}=activeExam,q=items[index];
+ const qt=questionText(q),u=uiText[appLanguage],et=examText(d);
  const nav=items.map((_,i)=>`<button class="${answers[i]!==null?'answered ':''}${index===i?'current':''}" aria-label="السؤال ${i+1}" onclick="goExamQuestion(${i})">${i+1}</button>`).join('');
- const options=q.opts.map((o,i)=>`<button class="answer ${answers[index]===i?'selected':''}" onclick="chooseExamAnswer(${i})">${esc(o)}</button>`).join('');
- document.getElementById('quizArea').innerHTML=`<div class="exam-topbar"><div class="exam-controls"><strong>${esc(d.title)}</strong><span class="timer safe" id="examTimer"></span></div><div class="progress"><div style="width:${Math.round((index+1)/items.length*100)}%"></div></div><div class="exam-controls"><span class="sub">السؤال ${index+1} من ${items.length}</span><span class="sub">${answers.filter(x=>x!==null).length} إجابة</span></div></div><div class="card"><p class="type-label">${q.type==='hazard'?'إدراك المخاطر':q.type==='truefalse'?'صح أو خطأ':'معرفة وفهم'} · ${esc(q.topic)}</p>${q.type==='hazard'?hazardArt(q):art(q.art,q.nl)}<h2 style="font-size:18px;margin:0">${esc(q.q)}</h2><p class="sub" dir="ltr">${esc(q.nl)}</p><div>${options}</div><div class="exam-actions"><button class="btn secondary" onclick="goExamQuestion(${Math.max(0,index-1)})" ${index===0?'disabled':''}>السابق</button><button class="btn secondary" onclick="goExamQuestion(${Math.min(items.length-1,index+1)})" ${index===items.length-1?'disabled':''}>التالي</button></div><div class="exam-actions"><button class="btn outline" onclick="toggleExamExplanation()" ${answers[index]===null?'disabled':''}>شرح الإجابة</button><button class="btn outline" onclick="toggleExamNav()">قائمة الأسئلة</button><button class="btn outline" onclick="speakCurrentDutch()">🔊 نطق Nederlands</button></div>${activeExam.explanations[index]?`<div class="feedback"><strong>التفسير</strong><p>${esc(q.why)}</p></div>`:''}<h3 class="${activeExam.showNav?'':'hide'}">التنقل بين الأسئلة</h3><div class="question-nav ${activeExam.showNav?'':'hide'}">${nav}</div><button class="btn wide" onclick="confirmFinishExam()">تسليم الامتحان ومراجعة الإجابات</button></div>`;
+ const options=qt.opts.map((o,i)=>`<button class="answer ${answers[index]===i?'selected':''}" onclick="chooseExamAnswer(${i})">${esc(o)}</button>`).join('');
+ document.getElementById('quizArea').innerHTML=`<div class="exam-topbar"><div class="exam-controls"><strong>${esc(et.title)}</strong><span class="timer safe" id="examTimer"></span></div><div class="progress"><div style="width:${Math.round((index+1)/items.length*100)}%"></div></div><div class="exam-controls"><span class="sub">${appLanguage==='nl'?`Vraag ${index+1} van ${items.length}`:appLanguage==='en'?`Question ${index+1} of ${items.length}`:`السؤال ${index+1} من ${items.length}`}</span><span class="sub">${answers.filter(x=>x!==null).length} ${appLanguage==='nl'?'antwoord':appLanguage==='en'?'answers':'إجابة'}</span></div></div><div class="card"><p class="type-label">${esc(q.topic)}</p>${q.type==='hazard'?hazardArt(q):art(q.art,q.nl)}<h2 style="font-size:18px;margin:0">${esc(qt.q)}</h2><p class="sub" dir="ltr">${esc(q.nl)}</p><div>${options}</div><div class="exam-actions"><button class="btn secondary" onclick="goExamQuestion(${Math.max(0,index-1)})" ${index===0?'disabled':''}>${u.previous}</button><button class="btn secondary" onclick="goExamQuestion(${Math.min(items.length-1,index+1)})" ${index===items.length-1?'disabled':''}>${u.next}</button></div><div class="exam-actions"><button class="btn outline" onclick="toggleExamExplanation()" ${answers[index]===null?'disabled':''}>${u.explanation}</button><button class="btn outline" onclick="toggleExamNav()">${u.questionList}</button><button class="btn outline" onclick="speakCurrentDutch()">🔊 Nederlands</button></div>${activeExam.explanations[index]?`<div class="feedback"><strong>${u.explanation}</strong><p>${esc(qt.why)}</p></div>`:''}<h3 class="${activeExam.showNav?'':'hide'}">${u.questionList}</h3><div class="question-nav ${activeExam.showNav?'':'hide'}">${nav}</div><button class="btn wide" onclick="confirmFinishExam()">${u.submit}</button></div>`;
  updateExamTimer();
 }
 function chooseExamAnswer(i){if(!activeExam)return;activeExam.answers[activeExam.index]=i;activeExam.explanations[activeExam.index]=false;renderExamQuestion()}
@@ -717,13 +948,15 @@ function finishExam(timeExpired){
  progress.exams.unshift(record);progress.exams=progress.exams.slice(0,50);
  items.forEach((q,i)=>{progress.done++;if(answers[i]===q.a)progress.correct++;else if(!progress.wrong.includes(q.id))progress.wrong.push(q.id)});
  saveProgress();activeExam=null;updateProgress();
- const review=items.map((q,i)=>`<div class="review-item"><strong>${i+1}. ${esc(q.q)}</strong><div class="sub">${answers[i]===q.a?'✓ صحيح':answers[i]===null?'— بلا إجابة':'✗ غير صحيح'} · الإجابة: ${esc(q.opts[q.a])}</div>${answers[i]!==null&&answers[i]!==q.a?`<p>إجابتك: ${esc(q.opts[answers[i]])}</p>`:''}<p>${esc(q.why)}</p>${art(q.art,q.nl)}</div>`).join('');
+ const review=items.map((q,i)=>{const qt=questionText(q);return `<div class="review-item"><strong>${i+1}. ${esc(qt.q)}</strong><div class="sub">${answers[i]===q.a?'✓':answers[i]===null?'—':'✗'} · ${esc(qt.opts[q.a])}</div>${answers[i]!==null&&answers[i]!==q.a?`<p>${esc(qt.opts[answers[i]])}</p>`:''}<p>${esc(qt.why)}</p>${art(q.art,q.nl)}</div>`}).join('');
  document.getElementById('quizArea').innerHTML=`<div class="card"><div style="text-align:center"><div class="bigscore">${correct} / ${items.length}</div><h2>${passed?'أحسنت، اجتزت التدريب':'انتهى الامتحان'}</h2><p>${Math.round(correct/items.length*100)}% · حد النجاح التدريبي ${passMark} من ${items.length}${timeExpired?' · انتهى الوقت':''}</p><button class="btn wide" onclick="showPage('homePage');setActiveTab('examsTab')">العودة إلى الامتحانات</button></div><h3>مراجعة الإجابات والتفسيرات</h3>${review}</div>`;
  showPage('quizPage');
 }
 function openLesson(id){
  const t=topics.find(x=>x.id===id),l=lessons[id];if(!t||!l)return;
- let html=`<div class="lesson-head"><button class="back" onclick="showStudy()">← الدراسة</button><div><h2 class="lesson-title">${l.title}</h2><span class="sub" dir="ltr">${l.nl}</span></div></div><div class="card lesson"><p>${l.intro}</p>`;
+ activeLessonId=id;
+ const lessonTitle=appLanguage==='nl'?l.nl:appLanguage==='en'?({signs:'Dutch Traffic Signs',signals:'Traffic Signals and Road Markings',priority:'Priority, Intersections and Roundabouts',hazards:'Hazard Recognition',speed:'Speed, Stopping and Parking',motorway:'Motorways and Tunnels',vehicle:'Vehicle, Load and Documents'}[id]||l.title):l.title;
+ let html=`<div class="lesson-head"><button class="back" onclick="showStudy()">← ${uiText[appLanguage].study}</button><div><h2 class="lesson-title">${lessonTitle}</h2><span class="sub" dir="ltr">${l.nl}</span></div></div><div class="card lesson"><p>${l.intro}</p>`;
  l.rules.forEach((r,i)=>{const kind=r[3]||(id==='signs'?(['warning','priority','ban','mandatory','parking','road','direction','info'][i]||'info'):id==='signals'?['signals','signals','road','priority','tram','officer','crossing'][i]:id==='hazards'?['car','car','car','signals','road','road'][i]:id==='priority'?['crossing','priority','roundabout','bike','crossing','emergency','crossing'][i]:id==='motorway'?['merge','road','shoulder','tunnel','weather','weather','truck'][i]:id==='vehicle'?['tyre','car','car','car','bike','info','road'][i]:['sign','distance','road','road','parking','crossing','town'][i]);html+=`<div class="rule">${art(kind,r[1])}<h3>${r[0]} <span class="word" dir="ltr">${r[1]}</span></h3><p><strong>الشرح والتطبيق:</strong> ${r[2]}</p></div>`});
  if(id==='signs')html+=`<section class="path"><h3>كتالوج اللوحات الهولندية · ${officialSignCatalog.length} رمزاً</h3><p class="sub">يشمل مجموعات A–H وJ–L (لا توجد مجموعة I في هذه السلسلة) و${supplementarySignCatalog.length} مثالاً للوحات الإضافية. القائمة مرجع بتاريخ 2024-07-01؛ تحقّق من التعديلات اللاحقة، خصوصاً لوحات المناطق البيئية. 23 رسماً تخطيطياً معلّمة بوضوح لعدم توفر SVG مطابق لها في المصدر.</p><div class="catalog-filters">${[['all','الكل'],['A','A · السرعة'],['B','B · الأولوية'],['C','C · المنع'],['D','D · الإلزام'],['E','E · الوقوف'],['F','F · الأوامر'],['G','G · الطرق'],['H','H · المناطق'],['J','J · التحذير'],['K','K · الاتجاهات'],['L','L · المعلومات'],['OB','Onderborden']].map(([key,label])=>`<button data-sign-filter="${key}" class="${key==='all'?'active':''}" onclick="setCatalogFilter('${key}')">${label}</button>`).join('')}</div><input id="signCatalogSearch" class="search" type="search" placeholder="ابحث بالكود أو الاسم العربي أو الهولندي…" oninput="renderSignCatalog()"><div id="signCatalogGrid" class="catalog-grid"></div></section>`;
  const bankCount=topicQuestions(id).length;
@@ -738,30 +971,31 @@ function beginQuiz(items,mode,phase=''){
  if(quiz.timerId)clearInterval(quiz.timerId);
  quiz={items,index:0,answers:0,correct:0,mode,phase,timerId:null,deadline:0,locked:false,results:[]};showPage('quizPage');renderQuestion();
 }
-function topicQuestions(id){const section=questions.filter(q=>q.topic===id);if(id==='hazards')return hazardScenarios;if(id==='signs')return [...section,...signQuestionBank];return [...section,...roadQuestionBank.filter(q=>q.topic===id)]}
+function topicQuestions(id){const section=questions.filter(q=>q.topic===id);if(id==='hazards')return [...hazardScenarios,...finalQuestionBank.filter(q=>q.topic==='hazards')];if(id==='signs')return [...section,...signQuestionBank];return [...section,...roadQuestionBank.filter(q=>q.topic===id),...finalQuestionBank.filter(q=>q.topic===id)]}
 function startTopicQuiz(id){beginQuiz(shuffle(topicQuestions(id)),'section',id)}
 function startTopicMock(id){const items=shuffle(topicQuestions(id)).slice(0,Math.min(10,topicQuestions(id).length));beginQuiz(items,'section-exam',id)}
 function startMockExam(){startExam('mock-1')}
 function reviewQuestions(mode){
- const ids=mode==='wrong'?progress.wrong:progress.saved;const all=[...questions,...hazardScenarios,...signQuestionBank,...roadQuestionBank];return ids.map(id=>all.find(q=>q.id===id)).filter(Boolean)
+ const ids=mode==='wrong'?progress.wrong:progress.saved;const all=[...questions,...hazardScenarios,...signQuestionBank,...roadQuestionBank,...finalQuestionBank];return ids.map(id=>all.find(q=>q.id===id)).filter(Boolean)
 }
 function startReviewQuiz(mode){const items=shuffle(reviewQuestions(mode));if(items.length)beginQuiz(items,'review',mode)}
 function startQuizFromHome(mode){startReviewQuiz(mode)}
 function renderQuestion(){
  if(quiz.index>=quiz.items.length){if(quiz.mode==='mock-hazard'){quiz.mode='mock-knowledge';quiz.phase='knowledge';quiz.items=shuffle(sectionKnowledge).slice(0,40);quiz.index=0;renderQuestion();return}if(quiz.mode==='mock-knowledge'){finishQuiz();return}finishQuiz();return}
- const q=quiz.items[quiz.index],hazard=q.type==='hazard';quiz.locked=false;
+ const q=quiz.items[quiz.index],qt=questionText(q),hazard=q.type==='hazard';quiz.locked=false;
  const label=hazard?'إدراك المخاطر':q.type==='truefalse'?'صح أو خطأ':q.type==='picture'?'سؤال مصوّر':'اختيار من متعدد';
- document.getElementById('quizArea').innerHTML=`<div class="qmeta"><span>${label}</span><span>${quiz.index+1} / ${quiz.items.length}</span></div><div class="progress"><div style="width:${quiz.index/quiz.items.length*100}%"></div></div><div class="card"><p class="type-label">${label}</p>${art(q.art,q.nl)}<h2 style="font-size:18px;margin:0">${q.q}</h2><p class="sub" dir="ltr">${q.nl}</p><div id="answers">${q.opts.map((o,i)=>`<button class="answer" onclick="chooseAnswer(${i})">${o}</button>`).join('')}</div><div class="row"><button id="saveBtn" class="btn outline" onclick="toggleSaved('${q.id}')">${progress.saved.includes(q.id)?'★ محفوظ':'☆ احفظ السؤال'}</button></div><div id="feedback"></div><button id="nextBtn" class="btn wide hide" onclick="nextQuestion()">التالي</button></div>`;
+ document.getElementById('quizArea').innerHTML=`<div class="qmeta"><span>${label}</span><span>${quiz.index+1} / ${quiz.items.length}</span></div><div class="progress"><div style="width:${quiz.index/quiz.items.length*100}%"></div></div><div class="card"><p class="type-label">${label}</p>${hazard?hazardArt(q):art(q.art,q.nl)}<h2 style="font-size:18px;margin:0">${qt.q}</h2><p class="sub" dir="ltr">${q.nl}</p><div id="answers">${qt.opts.map((o,i)=>`<button class="answer" onclick="chooseAnswer(${i})">${o}</button>`).join('')}</div><div class="row"><button id="saveBtn" class="btn outline" onclick="toggleSaved('${q.id}')">${progress.saved.includes(q.id)?'★':''} ${appLanguage==='nl'?'Opslaan':appLanguage==='en'?'Save':'احفظ السؤال'}</button></div><div id="feedback"></div><button id="nextBtn" class="btn wide hide" onclick="nextQuestion()">${uiText[appLanguage].next}</button></div>`;
 }
 function chooseAnswer(i){if(quiz.locked)return;recordAnswer(i,false)}
 function recordAnswer(i,timedOut){
  if(quiz.locked)return;quiz.locked=true;const q=quiz.items[quiz.index],good=i===q.a;quiz.answers++;if(good)quiz.correct++;
+ const qt=questionText(q);
  quiz.results.push({q,choice:i,good,timedOut});
  const section=progress.byTopic[q.topic]||(progress.byTopic[q.topic]={done:0,correct:0});section.done++;if(good)section.correct++;
  progress.done++;if(good)progress.correct++;else if(!progress.wrong.includes(q.id))progress.wrong.push(q.id);
  saveProgress();updateProgress();
  const buttons=[...document.querySelectorAll('.answer')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct');if(j===i&&i!==q.a)b.classList.add('wrong')});
- const feedback=document.getElementById('feedback');if(feedback)feedback.innerHTML=`<div class="feedback ${good?'good':'bad'}"><strong>${timedOut?'انتهى الوقت · ':''}${good?'إجابة صحيحة':'إجابة غير صحيحة'}</strong><p>${q.why}</p></div>`;
+ const feedback=document.getElementById('feedback');if(feedback)feedback.innerHTML=`<div class="feedback ${good?'good':'bad'}"><strong>${timedOut?'انتهى الوقت · ':''}${good?(appLanguage==='nl'?'Juist':appLanguage==='en'?'Correct':'إجابة صحيحة'):(appLanguage==='nl'?'Onjuist':appLanguage==='en'?'Incorrect':'إجابة غير صحيحة')}</strong><p>${qt.why}</p></div>`;
  const next=document.getElementById('nextBtn');if(next)next.classList.remove('hide');
 }
 function nextQuestion(){if(quiz.timerId)clearInterval(quiz.timerId);quiz.index++;renderQuestion()}
@@ -771,7 +1005,7 @@ function finishQuiz(){
   const hazardResults=quiz.results.filter(r=>r.q.type==='hazard'),knowledgeResults=quiz.results.filter(r=>r.q.type!=='hazard');
   extra=`<p>إدراك المخاطر: ${hazardResults.filter(r=>r.good).length} / ${hazardResults.length} · المعرفة والفهم: ${knowledgeResults.filter(r=>r.good).length} / ${knowledgeResults.length}</p>`;
  }
- const review=quiz.results.map((r,i)=>`<div class="review-item"><strong>${i+1}. ${r.q.q}</strong><div class="sub">${r.good?'✓ صحيح':'✗ غير صحيح'}${r.timedOut?' · انتهت المهلة':''} · ${r.q.opts[r.q.a]}</div><p>${r.q.why}</p></div>`).join('');
+ const review=quiz.results.map((r,i)=>{const qt=questionText(r.q);return `<div class="review-item"><strong>${i+1}. ${qt.q}</strong><div class="sub">${r.good?'✓':'✗'} · ${qt.opts[r.q.a]}</div><p>${qt.why}</p></div>`}).join('');
  document.getElementById('quizArea').innerHTML=`<div class="card"><div style="text-align:center"><div class="bigscore">${rate}%</div><h2>انتهى التدريب</h2><p>${quiz.correct} إجابات صحيحة من ${quiz.answers}</p>${extra}<button class="btn wide" onclick="showPage('homePage')">العودة للرئيسية</button></div><h3>مراجعة الإجابات والتفسيرات</h3>${review||'<p class="sub">لم تسجل إجابات.</p>'}</div>`;
  showPage('quizPage');
 }
@@ -780,8 +1014,12 @@ function toggleSaved(id){
  const b=document.getElementById('saveBtn');if(b)b.textContent=progress.saved.includes(id)?'★ محفوظ':'☆ احفظ السؤال';
 }
 function openReview(mode,btn){
- const list=reviewQuestions(mode),title=mode==='wrong'?'الأسئلة التي أخطأت فيها':'الأسئلة المحفوظة';
- document.getElementById('reviewArea').innerHTML=`<div class="section-head"><h2>${title}</h2><span class="sub">${list.length} سؤال</span></div>${list.length?`<button class="btn wide" onclick="startReviewQuiz('${mode}')">ابدأ المراجعة التفاعلية</button><div class="card" style="margin-top:12px">${list.map(q=>`<div class="review-item"><strong>${q.q}</strong><div class="sub" dir="ltr">${q.nl}</div><p>${q.why}</p><button class="btn outline" onclick="toggleReviewSave('${q.id}','${mode}')">${mode==='saved'?'إزالة من المحفوظة':'إزالة من قائمة الأخطاء'}</button></div>`).join('')}</div>`:'<div class="card"><p>لا توجد أسئلة في هذه القائمة بعد.</p></div>'}`;
+ const list=reviewQuestions(mode),title=appLanguage==='nl'?(mode==='wrong'?'Fouten':'Opgeslagen vragen'):appLanguage==='en'?(mode==='wrong'?'Missed Questions':'Saved Questions'):(mode==='wrong'?'الأسئلة التي أخطأت فيها':'الأسئلة المحفوظة');
+ let items='';
+ list.forEach(q=>{const qt=questionText(q);items+=`<div class="review-item"><strong>${esc(qt.q)}</strong><div class="sub" dir="ltr">${esc(q.nl)}</div><p>${esc(qt.why)}</p><button class="btn outline" onclick="toggleReviewSave('${q.id}','${mode}')">${mode==='saved'?(appLanguage==='nl'?'Uit opslag verwijderen':appLanguage==='en'?'Remove saved':'إزالة من المحفوظة'):(appLanguage==='nl'?'Uit fouten verwijderen':appLanguage==='en'?'Remove mistake':'إزالة من قائمة الأخطاء')}</button></div>`});
+ const startLabel=appLanguage==='nl'?'Interactieve review':appLanguage==='en'?'Start review':'ابدأ المراجعة التفاعلية';
+ const emptyLabel=appLanguage==='nl'?'Nog geen vragen.':appLanguage==='en'?'No questions yet.':'لا توجد أسئلة في هذه القائمة بعد.';
+ document.getElementById('reviewArea').innerHTML=`<div class="section-head"><h2>${title}</h2><span class="sub">${list.length} ${appLanguage==='nl'?'vragen':appLanguage==='en'?'questions':'سؤال'}</span></div>${list.length?`<button class="btn wide" onclick="startReviewQuiz('${mode}')">${startLabel}</button><div class="card" style="margin-top:12px">${items}</div>`:`<div class="card"><p>${emptyLabel}</p></div>`}`;
  showPage('reviewPage',btn);
 }
 function toggleReviewSave(id,mode){if(mode==='saved'){const i=progress.saved.indexOf(id);if(i>=0)progress.saved.splice(i,1)}else{const i=progress.wrong.indexOf(id);if(i>=0)progress.wrong.splice(i,1)}saveProgress();updateProgress();openReview(mode)}
@@ -795,7 +1033,7 @@ function updateProgress(){
  renderExams();
 }
 function resetProgress(){if(confirm('هل تريد إعادة ضبط كل التقدم وسجل الامتحانات والأسئلة المحفوظة؟')){progress={done:0,correct:0,byTopic:{},wrong:[],saved:[],lessons:[],exams:[]};saveProgress();updateProgress();showPage('homePage')}}
-renderTopics();renderVocab();updateProgress();
+setLanguage(appLanguage);renderTopics();renderVocab();updateProgress();
 </script>
 </body>
 </html>
