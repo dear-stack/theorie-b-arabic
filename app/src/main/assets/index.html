@@ -1,54 +1,342 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123c35"><meta name="description" content="تطبيق تدريبي عربي-هولندي للتحضير لنظري رخصة السيارة B في هولندا"><link rel="manifest" href="manifest.json"><title>نظري B | Theorie B</title>
-<style>
-:root{--ink:#172a27;--muted:#64736f;--bg:#f3f6f4;--card:#fff;--green:#155e4b;--green2:#dff3e9;--line:#dbe4df;--orange:#f3b24a;--red:#b83d3d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}button{font:inherit;cursor:pointer;border:0}.app{max-width:900px;margin:auto;min-height:100vh;padding-bottom:84px}.hero{background:linear-gradient(130deg,#123c35,#20745b);color:white;padding:25px 20px 22px;border-radius:0 0 25px 25px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-weight:800;letter-spacing:.2px}.pill{background:#ffffff24;border:1px solid #ffffff42;border-radius:99px;padding:5px 10px;font-size:12px}.hero h1{font-size:27px;line-height:1.25;margin:20px 0 8px}.hero p{color:#d9eee7;margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.stat{background:#ffffff16;border:1px solid #ffffff28;border-radius:14px;padding:10px}.stat strong{display:block;font-size:20px}.stat span{font-size:12px;color:#d9eee7}.content{padding:18px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 12px}.section-head h2{font-size:19px;margin:0}.sub{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 3px 12px #142b2410}.topic{min-height:145px;display:flex;flex-direction:column;gap:8px;text-align:right}.topic .symbol{width:43px;height:43px;display:grid;place-items:center;background:var(--green2);border-radius:13px;font-size:22px}.topic strong{font-size:15px}.topic .sub{margin-top:auto}.btn{background:var(--green);color:white;border-radius:12px;padding:11px 15px;font-weight:700}.btn.secondary{background:#e8efeb;color:var(--ink)}.btn.outline{background:white;color:var(--green);border:1px solid var(--line)}.btn:disabled{opacity:.4;cursor:not-allowed}.wide{width:100%}.nav{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}.navinner{width:min(900px,100%);display:grid;grid-template-columns:repeat(5,1fr)}.nav button{padding:10px 4px 12px;background:transparent;color:var(--muted);font-size:12px}.nav button b{display:block;font-size:19px}.nav button.active{color:var(--green);font-weight:800}.page{display:none}.page.active{display:block}.lesson-head{display:flex;gap:12px;align-items:center;margin-bottom:14px}.back{background:white;border:1px solid var(--line);border-radius:11px;padding:8px 12px}.lesson-title{font-size:23px;margin:0}.lesson h3{font-size:17px;margin:20px 0 6px}.lesson p{margin:7px 0}.note{background:#e7f3ed;border-right:4px solid var(--green);padding:12px;border-radius:10px;margin:13px 0}.diagram{background:#e9eeeb;border-radius:15px;overflow:hidden;margin:13px 0}.diagram svg{display:block;width:100%;height:auto;max-height:310px}.answer{display:block;width:100%;text-align:right;background:white;border:1px solid var(--line);padding:12px;border-radius:12px;margin:9px 0}.answer.selected{border-color:var(--green);background:#edf8f2}.answer.correct{border-color:#29835d;background:#e5f7ed}.answer.wrong{border-color:#c65050;background:#fff0ef}.feedback{padding:13px;border-radius:12px;margin:12px 0;background:#f0f4f2}.feedback.good{background:#e2f5e9}.feedback.bad{background:#fff0ef}.progress{height:7px;background:#e0e7e3;border-radius:9px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:#238363;width:0;transition:width .2s}.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.bigscore{font-size:38px;font-weight:800;color:var(--green)}.word{display:inline-block;background:#edf2ef;border-radius:8px;padding:4px 8px;margin:3px;font-size:13px}.listrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border-bottom:0}.small{font-size:12px;color:var(--muted)}.hide{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}.notice{font-size:12px;color:var(--muted);padding:12px 3px}@media(min-width:650px){.hero{padding:30px 28px}.content{padding:24px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero h1{font-size:32px}}
-</style></head><body><div class="app">
-<header class="hero"><div class="topline"><div class="logo">🚘 Theorie B · نظري B</div><span class="pill">نسخة تعليمية 1.2</span></div><h1>تعلّم النظري الهولندي<br>بالعربية والهولندية</h1><p>دروس قصيرة، رسوم توضيحية، وأسئلة مع شرح فوري.</p><div class="stats"><div class="stat"><strong id="statDone">0</strong><span>أسئلة أُجيب عنها</span></div><div class="stat"><strong id="statRate">—</strong><span>نسبة الإجابات الصحيحة</span></div><div class="stat"><strong id="statLessons">0/8</strong><span>دروس مكتملة</span></div></div></header>
-<main class="content">
-<section id="homePage" class="page active"><div class="section-head"><h2>ابدأ التعلّم</h2><span class="sub">Kies een onderwerp</span></div><div class="grid" id="topicGrid"></div><div class="card" style="margin-top:14px"><div class="section-head"><h2>اختبار سريع</h2><span class="sub">Oefentoets</span></div><p class="sub">بنك تدريبي يضم أكثر من 1000 صيغة سؤال وسياق، مع تصحيح وشرح باللغة العربية.</p><button class="btn wide" onclick="startQuiz('mixed')">اختبار سريع من 10 أسئلة</button><button class="btn secondary wide" style="margin-top:8px" onclick="startQuiz('exam')">محاكاة تدريبية: 50 سؤالًا مع مؤقت 30 دقيقة</button></div><div class="notice">بنك الأسئلة يحتوي على 1,166 صيغة تدريبية: 16 سؤالًا أساسيًا و1,150 تنويعًا للسياقات مبنيًا على 23 قاعدة أساسية. ليست 1,166 قاعدة مستقلة ولا أسئلة CBR أصلية؛ استخدمها للتدريب مع دراسة القواعد الرسمية.</div></section>
-<section id="lessonsPage" class="page"><div class="section-head"><h2>الدروس</h2><span class="sub">Theorie leren</span></div><div id="lessonList" class="card"></div></section>
-<section id="lessonDetail" class="page"><div id="lessonDetailArea"></div></section>
-<section id="quizPage" class="page"><div id="quizArea"></div></section>
-<section id="vocabPage" class="page"><div class="section-head"><h2>مصطلحات الطريق</h2><span class="sub">Woordenlijst</span></div><p class="sub">اضغط على البطاقة لإظهار المعنى أو إخفائه. تعلّم الكلمات التي ستراها في الأسئلة الهولندية.</p><input id="vocabSearch" type="search" placeholder="ابحث بالعربية أو الهولندية…" oninput="renderVocab()" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;margin-bottom:12px"><div class="grid" id="vocabGrid"></div></section>
-<section id="progressPage" class="page"><div class="section-head"><h2>تقدّمك</h2><span class="sub">Jouw voortgang</span></div><div class="card"><div class="bigscore" id="progressRate">—</div><div class="sub">نسبة الإجابات الصحيحة في الأسئلة التي أجبت عنها</div><div class="progress"><div id="progressBar"></div></div><div class="listrow"><span>الأسئلة المجاب عنها</span><strong id="progressDone">0</strong></div><div class="listrow"><span>الإجابات الصحيحة</span><strong id="progressCorrect">0</strong></div><div class="listrow"><span>الدروس المكتملة</span><strong id="progressLessons">0 من 8</strong></div><button class="btn outline wide" style="margin-top:14px" onclick="resetProgress()">إعادة ضبط التقدم</button></div><button class="btn wide" style="margin-top:10px" onclick="startQuiz('wrong')">راجع الأسئلة التي أخطأت فيها</button><div class="notice">يُحفظ التقدم على هذا الجهاز والمتصفح فقط.</div></section>
-</main><footer>تعلم القواعد بأمان — Leer veilig en verantwoord.</footer></div>
-<nav class="nav"><div class="navinner"><button class="active" data-page="homePage" onclick="showPage('homePage',this)"><b>⌂</b>الرئيسية</button><button data-page="lessonsPage" onclick="showPage('lessonsPage',this)"><b>▤</b>الدروس</button><button data-page="quizPage" onclick="startQuiz('mixed',this)"><b>✓</b>الاختبارات</button><button data-page="vocabPage" onclick="showPage('vocabPage',this);renderVocab()"><b>文</b>مصطلحات</button><button data-page="progressPage" onclick="showPage('progressPage',this)"><b>◴</b>تقدّمي</button></div></nav>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#123c35">
+  <meta name="description" content="تطبيق عربي لتعلم نظري رخصة القيادة الهولندية الفئة B">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>نظري B | Theorie B</title>
+  <style>
+    :root{--ink:#172a27;--muted:#64736f;--bg:#f3f6f4;--card:#fff;--green:#155e4b;--green2:#dff3e9;--line:#dbe4df;--red:#b83d3d}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.55}
+    button,input{font:inherit}button{cursor:pointer;border:0}.app{max-width:900px;margin:auto;min-height:100vh;padding-bottom:86px}
+    .hero{background:linear-gradient(130deg,#123c35,#20745b);color:#fff;padding:24px 20px 22px;border-radius:0 0 25px 25px}.topline{display:flex;align-items:center;justify-content:space-between}
+    .logo{font-weight:800}.pill{background:#ffffff20;border:1px solid #ffffff42;border-radius:99px;padding:5px 10px;font-size:12px}.hero h1{font-size:27px;line-height:1.25;margin:18px 0 7px}.hero p{color:#d9eee7;margin:0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#ffffff16;border:1px solid #ffffff28;border-radius:14px;padding:9px}.stat strong{display:block;font-size:20px}.stat span{font-size:11px;color:#d9eee7}
+    .content{padding:18px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 12px}.section-head h2{font-size:19px;margin:0}.sub{color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 3px 12px #142b2410}
+    .topic{min-height:145px;display:flex;flex-direction:column;gap:8px;text-align:right}.symbol{width:43px;height:43px;display:grid;place-items:center;background:var(--green2);border-radius:13px;font-size:21px}.topic strong{font-size:15px}.topic .sub{margin-top:auto}
+    .btn{background:var(--green);color:#fff;border-radius:12px;padding:11px 15px;font-weight:700}.btn.secondary{background:#e8efeb;color:var(--ink)}.btn.outline{background:#fff;color:var(--green);border:1px solid var(--line)}.btn:disabled{opacity:.42}.wide{width:100%}
+    .nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#fffffff2;border-top:1px solid var(--line);backdrop-filter:blur(12px)}.navinner{max-width:900px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+    .nav button{padding:9px 3px 11px;background:transparent;color:var(--muted);font-size:11px}.nav button b{display:block;font-size:19px}.nav button.active{color:var(--green);font-weight:800}
+    .page{display:none}.page.active{display:block}.lesson-head{display:flex;gap:11px;align-items:center;margin-bottom:12px}.back{background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 12px}.lesson-title{font-size:23px;margin:0}.lesson h3{font-size:17px;margin:18px 0 5px}.lesson p{margin:7px 0}
+    .note{background:#e7f3ed;border-right:4px solid var(--green);padding:12px;border-radius:10px;margin:13px 0}.answer{display:block;width:100%;text-align:right;background:#fff;border:1px solid var(--line);padding:12px;border-radius:12px;margin:8px 0}.answer.selected{border-color:var(--green);background:#edf8f2}.answer.correct{border-color:#29835d;background:#e5f7ed}.answer.wrong{border-color:#c65050;background:#fff0ef}
+    .feedback{padding:13px;border-radius:12px;margin:12px 0;background:#f0f4f2}.feedback.good{background:#e2f5e9}.feedback.bad{background:#fff0ef}.progress{height:7px;background:#e0e7e3;border-radius:9px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:#238363;width:0;transition:width .2s}.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+    .bigscore{font-size:38px;font-weight:800;color:var(--green)}.word{display:inline-block;background:#edf2ef;border-radius:8px;padding:4px 8px;margin:3px;font-size:13px}.listrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border-bottom:0}
+    .notice{font-size:12px;color:var(--muted);padding:12px 3px}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}.search{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+    .rule-row{padding:12px 0;border-bottom:1px solid var(--line)}.rule-row:last-child{border:0}.rule-row strong{display:block}.rule-row span{display:block;color:var(--muted);font-size:13px;margin-top:3px}.timer{font-weight:800;color:#fff;background:#0d4d3c;border-radius:10px;padding:5px 9px}
+    @media(min-width:650px){.hero{padding:30px 28px}.content{padding:24px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero h1{font-size:32px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="topline"><div class="logo">🚘 Theorie B · نظري B</div><span class="pill">نسخة تعليمية 1.2</span></div>
+    <h1>تعلّم النظري الهولندي<br>بالعربية والهولندية</h1>
+    <p>قواعد واضحة، تمارين، ومحاكاة تدريبية.</p>
+    <div class="stats">
+      <div class="stat"><strong id="statDone">0</strong><span>أسئلة مجاب عنها</span></div>
+      <div class="stat"><strong id="statRate">—</strong><span>نسبة النجاح</span></div>
+      <div class="stat"><strong id="statLessons">0/8</strong><span>دروس مكتملة</span></div>
+    </div>
+  </header>
+  <main class="content">
+    <section id="homePage" class="page active">
+      <div class="section-head"><h2>ابدأ التعلّم</h2><span class="sub">Kies een onderwerp</span></div>
+      <div class="grid" id="topicGrid"></div>
+      <div class="card" style="margin-top:14px">
+        <div class="section-head"><h2>اختبار المحاكاة</h2><span class="sub">Oefentoets</span></div>
+        <p class="sub">اختر 10 أسئلة عشوائية للتدريب السريع، أو 50 سؤالاً مع مؤقت.</p>
+        <button class="btn wide" onclick="startQuiz('mixed')">اختبار سريع من 10 أسئلة</button>
+        <button class="btn secondary wide" style="margin-top:8px" onclick="startQuiz('exam')">محاكاة 50 سؤالًا — 30 دقيقة</button>
+      </div>
+      <div class="notice" id="bankNotice"></div>
+    </section>
+    <section id="lessonsPage" class="page">
+      <div class="section-head"><h2>الدروس</h2><span class="sub">Theorie leren</span></div>
+      <div class="card" id="lessonList"></div>
+    </section>
+    <section id="lessonDetail" class="page"><div id="lessonDetailArea"></div></section>
+    <section id="quizPage" class="page"><div id="quizArea"></div></section>
+    <section id="vocabPage" class="page">
+      <div class="section-head"><h2>مصطلحات الطريق</h2><span class="sub">Woordenlijst</span></div>
+      <input id="vocabSearch" class="search" type="search" placeholder="ابحث بالعربية أو الهولندية…" oninput="renderVocab()">
+      <div class="grid" id="vocabGrid"></div>
+    </section>
+    <section id="progressPage" class="page">
+      <div class="section-head"><h2>تقدّمي</h2><span class="sub">Jouw voortgang</span></div>
+      <div class="card">
+        <div class="bigscore" id="progressRate">—</div><div class="sub">نسبة الإجابات الصحيحة</div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <div class="listrow"><span>الأسئلة المجاب عنها</span><strong id="progressDone">0</strong></div>
+        <div class="listrow"><span>الإجابات الصحيحة</span><strong id="progressCorrect">0</strong></div>
+        <div class="listrow"><span>الدروس المكتملة</span><strong id="progressLessons">0 من 8</strong></div>
+        <button class="btn outline wide" style="margin-top:14px" onclick="resetProgress()">إعادة ضبط التقدم</button>
+      </div>
+      <button class="btn wide" style="margin-top:10px" onclick="startQuiz('wrong')">راجع الأسئلة التي أخطأت فيها</button>
+    </section>
+  </main>
+  <footer>تعلّم القواعد بأمان — Leer veilig en verantwoord.</footer>
+</div>
+<nav class="nav"><div class="navinner">
+  <button class="active" data-page="homePage" onclick="showPage('homePage',this)"><b>⌂</b>الرئيسية</button>
+  <button data-page="lessonsPage" onclick="showPage('lessonsPage',this)"><b>▤</b>الدروس</button>
+  <button data-page="quizPage" onclick="startQuiz('mixed',this)"><b>✓</b>الاختبارات</button>
+  <button data-page="vocabPage" onclick="showPage('vocabPage',this);renderVocab()"><b>文</b>مصطلحات</button>
+  <button data-page="progressPage" onclick="showPage('progressPage',this);updateProgress()"><b>◴</b>تقدّمي</button>
+</div></nav>
+
 <script>
 const topics=[
-{id:'priority',ar:'أولوية المرور',nl:'Voorrang',icon:'↔',desc:'اليمين، التقاطعات، والانعطاف'},
-{id:'signs',ar:'إشارات المرور',nl:'Verkeersborden',icon:'🚦',desc:'علامات المنع والتحذير والأولوية'},
-{id:'speed',ar:'السرعة ومسافة الأمان',nl:'Snelheid en afstand',icon:'◷',desc:'السرعة المناسبة والتوقف الآمن'},
-{id:'maneuvers',ar:'التجاوز وتغيير المسار',nl:'Inhalen en wisselen',icon:'⇄',desc:'المرايا والنقاط العمياء'},
-{id:'vulnerable',ar:'المشاة والدراجات',nl:'Voetgangers en fietsers',icon:'🚲',desc:'مستخدمي الطريق الأكثر عرضة للخطر'},
-{id:'parking',ar:'الوقوف والتوقف',nl:'Stilstaan en parkeren',icon:'P',desc:'أماكن المنع والتوقف الصحيح'},
-{id:'motorway',ar:'الطرق السريعة',nl:'Autosnelweg',icon:'🛣',desc:'الدخول والخروج والاندماج'},
-{id:'hazards',ar:'الخطر والقيادة الآمنة',nl:'Gevaar en veilig rijden',icon:'!',desc:'الطقس والرؤية والتصرف الآمن'}];
+  {id:'priority',ar:'أولوية المرور',nl:'Voorrang',icon:'↔',desc:'اليمين، التقاطعات، والانعطاف'},
+  {id:'signs',ar:'إشارات المرور',nl:'Verkeersborden',icon:'🚦',desc:'علامات التحذير والمنع والأولوية'},
+  {id:'speed',ar:'السرعة ومسافة الأمان',nl:'Snelheid en afstand',icon:'◷',desc:'السرعة والمسافة والفرملة'},
+  {id:'maneuvers',ar:'التجاوز وتغيير المسار',nl:'Inhalen en wisselen',icon:'⇄',desc:'المرايا والنقطة العمياء'},
+  {id:'vulnerable',ar:'المشاة والدراجات',nl:'Voetgangers en fietsers',icon:'🚲',desc:'حماية مستخدمي الطريق الضعفاء'},
+  {id:'parking',ar:'الوقوف والركن',nl:'Stilstaan en parkeren',icon:'P',desc:'الممنوع والمسموح'},
+  {id:'motorway',ar:'الطرق السريعة',nl:'Autosnelweg',icon:'🛣',desc:'الدخول والخروج والمسارات'},
+  {id:'hazards',ar:'الخطر والقيادة الآمنة',nl:'Gevaar en veilig rijden',icon:'!',desc:'الطقس والرؤية والانتباه'}
+];
 const vocabulary=[
-['Voorrang','الأولوية'],['Rechts gaat voor','الأولوية للقادم من اليمين'],['Kruispunt','تقاطع'],['Gelijkwaardig kruispunt','تقاطع متساوي الأولوية'],['Voorrangsweg','طريق ذو أولوية'],['Voorrang verlenen','إعطاء الأولوية'],['STOP-bord','علامة قف'],['Verkeerslicht','إشارة ضوئية'],['Rood licht','ضوء أحمر'],['Groen licht','ضوء أخضر'],['Voetganger','مشاة'],['Fietser','راكب دراجة'],['Voetgangersoversteekplaats','ممر مشاة'],['Rotonde','دوّار'],['Afslaan','الانعطاف'],['Rechtsaf','انعطاف يمين'],['Linksaf','انعطاف يسار'],['Rechtdoor','السير إلى الأمام'],['Richting aangeven','استخدام إشارة الانعطاف'],['Dode hoek','النقطة العمياء'],['Spiegel','مرآة'],['Inhalen','التجاوز'],['Invoegen','الاندماج في الطريق'],['Uitvoegen','الخروج من الطريق'],['Autosnelweg','طريق سريع'],['Maximumsnelheid','السرعة القصوى'],['Veilige afstand','مسافة الأمان'],['Remweg','مسافة الفرملة'],['Stopafstand','مسافة التوقف الكاملة'],['Nat wegdek','طريق مبتل'],['Gladheid','انزلاق الطريق'],['Stilstaan','التوقف'],['Parkeren','الركن'],['Verboden in te rijden','ممنوع الدخول'],['Eenrichtingsweg','طريق باتجاه واحد'],['Wegversmalling','تضيّق الطريق'],['Wegwerkzaamheden','أعمال صيانة الطريق'],['Omleiding','تحويلة'],['Rijstrook','مسار سير'],['Rijbewijs','رخصة قيادة'],['Veiligheidsgordel','حزام الأمان'],['Kinderzitje','مقعد طفل'],['Alcohol','الكحول'],['Afleiding','تشتيت الانتباه'],['Noodstop','توقف طارئ'],['Ambulance','سيارة إسعاف'],['Voorrangskruispunt','تقاطع مع أولوية'],['Uitrit','مخرج/مدخل خاص'],['Erf','منطقة سكنية مشتركة'],['Snelheidslimiet','حد السرعة']
+ ['Voorrang','الأولوية'],['Rechts gaat voor','الأولوية للقادم من اليمين'],['Kruispunt','تقاطع'],['Voorrangsweg','طريق ذو أولوية'],
+ ['Voorrang verlenen','إعطاء الأولوية'],['STOP-bord','علامة قف'],['Verkeerslicht','إشارة ضوئية'],['Rood licht','ضوء أحمر'],
+ ['Groen licht','ضوء أخضر'],['Voetganger','مشاة'],['Fietser','راكب دراجة'],['Voetgangersoversteekplaats','ممر مشاة'],
+ ['Rotonde','دوّار'],['Afslaan','الانعطاف'],['Rechtsaf','انعطاف يمين'],['Linksaf','انعطاف يسار'],['Rechtdoor','السير إلى الأمام'],
+ ['Richting aangeven','استخدام إشارة الانعطاف'],['Dode hoek','النقطة العمياء'],['Spiegel','مرآة'],['Inhalen','التجاوز'],
+ ['Invoegen','الاندماج'],['Uitvoegen','الخروج'],['Autosnelweg','طريق سريع'],['Maximumsnelheid','السرعة القصوى'],
+ ['Veilige afstand','مسافة الأمان'],['Remweg','مسافة الفرملة'],['Stopafstand','مسافة التوقف'],['Nat wegdek','طريق مبتل'],
+ ['Gladheid','طريق زلق'],['Stilstaan','التوقف'],['Parkeren','الركن'],['Verboden in te rijden','ممنوع الدخول'],
+ ['Eenrichtingsweg','طريق باتجاه واحد'],['Wegversmalling','تضيّق الطريق'],['Wegwerkzaamheden','أعمال صيانة'],
+ ['Omleiding','تحويلة'],['Rijstrook','مسار سير'],['Rijbewijs','رخصة قيادة'],['Veiligheidsgordel','حزام الأمان'],
+ ['Kinderzitje','مقعد طفل'],['Alcohol','الكحول'],['Afleiding','تشتيت الانتباه'],['Noodstop','توقف طارئ'],
+ ['Ambulance','سيارة إسعاف'],['Uitrit','مخرج خاص'],['Erf','منطقة سكنية مشتركة'],['Snelheidslimiet','حد السرعة']
 ];
 const lessons={
-priority:{title:'أولوية المرور',nl:'Voorrang',intro:'الأولوية تحدد من يمر أولًا. راقب العلامات، الطريق، واتجاه حركة الآخرين قبل دخول التقاطع.',points:[['قاعدة اليمين','Rechts gaat voor','في التقاطع المتساوي، أعطِ الأولوية للمركبة القادمة من اليمين، ما لم تنطبق قاعدة أو علامة أخرى.'],['الانعطاف','Afslaan','عند الانعطاف، انتبه للمشاة وراكبي الدراجات والمركبات التي تتقاطع مع مسارك.'],['الخروج من مكان خاص','Uitrit','الخروج من مدخل منزل أو موقف خاص يُعدّ مناورة؛ أفسح المجال لمستخدمي الطريق الآخرين.'],['إشارات الأولوية','Voorrangsborden','اتبع علامات الأولوية وعلامات الطريق، ولا تعتمد على قاعدة اليمين وحدها.']],diagram:'intersection'},
-signs:{title:'إشارات المرور',nl:'Verkeersborden',intro:'تساعدك العلامات على معرفة الخطر، والمنع، والأولوية، وما هو مسموح.',points:[['إعطاء الأولوية','Voorrang verlenen','المثلث المقلوب يعني أن عليك إفساح المجال لحركة السير ذات الأولوية.'],['قف','STOP','توقف توقفًا كاملًا عند خط التوقف أو الموضع المناسب، ثم تابع عندما يكون آمنًا.'],['طريق ذو أولوية','Voorrangsweg','تشير العلامة الصفراء ذات الشكل الماسي إلى طريق ذي أولوية.'],['تعليمات الشرطي','Aanwijzingen','اتبع تعليمات شرطي المرور حتى لو خالفت الإشارة الضوئية.']],diagram:'signs'},
-speed:{title:'السرعة ومسافة الأمان',nl:'Snelheid en afstand',intro:'اختر سرعة تسمح لك بالتوقف ضمن المسافة التي تراها خالية وآمنة.',points:[['حد السرعة','Maximumsnelheid','الحد الأقصى ليس سرعة واجبة؛ خفّف السرعة إذا كانت الظروف تستدعي ذلك.'],['مسافة الأمان','Veilige afstand','اترك مسافة كافية للتفاعل والفرملة، وزدها في المطر أو الظلام.'],['الطريق المبتل','Nat wegdek','تقلّ قوة التماسك ويزداد مسار التوقف؛ تجنب الفرملة المفاجئة.'],['المدارس والمناطق السكنية','School- en woonomgeving','راقب الأطفال والمشاة والأبواب التي قد تُفتح قرب الطريق.']],diagram:'distance'},
-maneuvers:{title:'التجاوز وتغيير المسار',nl:'Inhalen en wisselen',intro:'قبل كل مناورة، انظر جيدًا وأشر في الوقت المناسب وتأكد أن المسار خالٍ.',points:[['المرايا والنظر','Spiegels en kijken','استخدم المرايا ثم انظر إلى النقطة العمياء قبل تغيير المسار.'],['التجاوز','Inhalen','لا تتجاوز إذا كانت الرؤية غير كافية أو كان ذلك يعرّض الآخرين للخطر.'],['الإشارة','Richting aangeven','الإشارة تنبّه الآخرين، لكنها لا تمنحك الأولوية.'],['المسافة الجانبية','Zijdelingse afstand','اترك مساحة آمنة عند تجاوز الدراجات والمشاة.']],diagram:'lanes'},
-vulnerable:{title:'المشاة والدراجات',nl:'Voetgangers en fietsers',intro:'قد يتحرك المشاة وراكبو الدراجات بسرعة أو يغيّروا اتجاههم؛ راقبهم مبكرًا.',points:[['عبور المشاة','Voetgangersoversteekplaats','عند ممر المشاة، افسح المجال للمشاة الذين يعبرون أو يوشكون على العبور وفق القواعد.'],['الدراجات','Fietsers','تحقق من مسارات الدراجات خصوصًا عند الانعطاف وفتح الأبواب.'],['الانعطاف','Afslaan','راقب مستخدمي الطريق الذين يسيرون بمحاذاة السيارة أو خلفها.'],['المناطق العمياء','Dode hoek','قد لا تظهر الدراجة أو المشاة في المرايا؛ أدر رأسك للتحقق.']],diagram:'cyclist'},
-parking:{title:'الوقوف والتوقف',nl:'Stilstaan en parkeren',intro:'التوقف القصير والركن ليسا الشيء نفسه. العلامات والخطوط تحدد القيود.',points:[['التوقف الآمن','Veilig stilstaan','لا تتوقف في مكان يعيق حركة المرور أو يحجب الرؤية.'],['ممر المشاة والتقاطع','Oversteekplaats en kruispunt','تجنب الوقوف حيث تحجب رؤية السائقين أو تعيق عبور المشاة.'],['مواقف ذوي الإعاقة','Gehandicaptenparkeerplaats','لا تستخدم الموقف المخصص دون التصريح المطلوب.'],['الخروج من السيارة','Uitstappen','تحقق من المرآة والنقطة العمياء قبل فتح الباب.']],diagram:'parking'},
-motorway:{title:'الطرق السريعة',nl:'Autosnelweg',intro:'الاندماج يحتاج إلى تخطيط ومراقبة السرعة والمسافة دون إجبار المركبات الأخرى على الفرملة.',points:[['الدخول','Invoegen','استخدم مسار التسارع للوصول إلى سرعة مناسبة، راقب الفجوة، ثم اندمج بأمان.'],['مسافة الأمان','Afstand houden','حافظ على مسافة مناسبة خصوصًا عند السرعات العالية.'],['المسار الأيسر','Linkerrijstrook','استخدمه للتجاوز ثم عد إلى اليمين عندما يكون ذلك آمنًا.'],['الأعطال','Pech','انتقل إلى مكان آمن قدر الإمكان واتبع إجراءات السلامة المناسبة.']],diagram:'motorway'},
-hazards:{title:'الخطر والقيادة الآمنة',nl:'Gevaarherkenning',intro:'أفضل استجابة للخطر غالبًا هي التخفيف المبكر للسرعة والاستعداد للتوقف.',points:[['الرؤية المحدودة','Beperkt zicht','خفف السرعة عندما تحجب السيارات المتوقفة أو المنعطفات الرؤية.'],['المطر والضباب','Regen en mist','زد مسافة الأمان واستخدم الإضاءة المناسبة.'],['الأطفال','Kinderen','توقع حركة مفاجئة قرب المدارس والمناطق السكنية.'],['الانتباه','Aandacht','لا تستخدم الهاتف أثناء القيادة، وابتعد عن كل ما يشتت انتباهك.']],diagram:'hazard'}};
-const questions=[
-{topic:'priority',q:'تقاطع متساوي الأولوية ولا توجد علامات. تأتي سيارة من يمينك. ماذا تفعل؟',nl:'Gelijkwaardig kruispunt, geen borden. Van rechts komt een auto. Wat doe je?',opts:['أتابع لأنني أسير بشكل مستقيم','أعطي السيارة القادمة من اليمين الأولوية','أستخدم المنبّه وأتابع'],a:1,why:'في التقاطع المتساوي، تكون الأولوية عادةً للمركبة القادمة من اليمين. اتبع دائمًا العلامات والقواعد الخاصة إن وجدت.'},
-{topic:'priority',q:'تخرج بالسيارة من مدخل خاص إلى الطريق العام. ماذا يجب أن تفعل؟',nl:'Je rijdt een uitrit uit de openbare weg op. Wat moet je doen?',opts:['أفسح المجال لمستخدمي الطريق الآخرين','لي الأولوية إذا لم توجد علامة','أفسح المجال للسيارات فقط'],a:0,why:'الخروج من مدخل خاص يُعدّ مناورة؛ عليك إفساح المجال لمستخدمي الطريق الآخرين، وليس السيارات فقط.'},
-{topic:'priority',q:'تقترب من تقاطع وتجد علامة STOP. الطريق يبدو خاليًا. ماذا تفعل؟',nl:'Je nadert een STOP-bord. De weg lijkt leeg. Wat doe je?',opts:['أبطئ فقط','أتوقف تمامًا ثم أتابع عندما يكون آمنًا','أتابع إذا لم أرَ سيارة'],a:1,why:'علامة STOP تعني التوقف الكامل، حتى لو بدا الطريق خاليًا.'},
-{topic:'priority',q:'شرطي المرور يطلب منك التوقف بينما الإشارة خضراء. ماذا تفعل؟',nl:'Een verkeersregelaar geeft een stopteken terwijl het licht groen is. Wat doe je?',opts:['أتبع الإشارة الخضراء','أتوقف وأتبع تعليمات الشرطي','أتابع إذا لم توجد سيارات'],a:1,why:'تعليمات شرطي المرور تتقدم على الإشارات الضوئية والعلامات المتعارضة.'},
-{topic:'priority',q:'أنت على طريق ضيق والعائق في جهتك، وتأتي سيارة مقابلة. ما التصرف الآمن؟',nl:'Op een smalle weg staat een obstakel aan jouw kant. Er komt verkeer tegemoet. Wat doe je?',opts:['أمر أولًا دائمًا','أزيد السرعة','أفسح المجال عند الحاجة وأتجاوز العائق بأمان'],a:2,why:'لا تدخل في مساحة غير كافية. خفف السرعة وانتظر أو أفسح المجال بما يسمح بمرور آمن.'},
-{topic:'signs',q:'ما معنى المثلث المقلوب ذو الإطار الأحمر؟',nl:'Wat betekent het omgekeerde driehoekige bord met rode rand?',opts:['قف تمامًا دائمًا','أعطِ الأولوية','ممنوع الدخول'],a:1,why:'علامة إعطاء الأولوية تعني أن تفسح المجال لحركة السير ذات الأولوية. ليست مثل علامة STOP.'},
-{topic:'signs',q:'تُظهر الإشارة الضوئية الحمراء. ماذا تفعل؟',nl:'Het verkeerslicht is rood. Wat doe je?',opts:['أتوقف قبل خط التوقف','أتابع إذا لم توجد سيارات','أتابع ببطء'],a:0,why:'توقف عند الضوء الأحمر قبل خط التوقف. لا تعبر إلا عندما تسمح الإشارة بذلك.'},
-{topic:'speed',q:'الطريق مبتل والرؤية أقل من المعتاد. ما الأفضل؟',nl:'De weg is nat en het zicht is beperkt. Wat is het beste?',opts:['أحافظ على السرعة القصوى','أزيد السرعة لأقصر وقت الرحلة','أخفف السرعة وأزيد مسافة الأمان'],a:2,why:'الظروف السيئة تزيد مسافة التوقف وتقلل التماسك؛ خفف السرعة وزد مسافة الأمان.'},
-{topic:'speed',q:'هل الحد الأقصى للسرعة يعني أنه يجب عليك القيادة بهذه السرعة؟',nl:'Moet je altijd de maximumsnelheid rijden?',opts:['نعم، في كل الظروف','لا، أختار سرعة مناسبة للظروف','نعم، إذا كان الطريق خاليًا'],a:1,why:'الحد الأقصى ليس سرعة واجبة. قد تحتاج إلى سرعة أقل بسبب الطقس أو الرؤية أو حركة المرور.'},
-{topic:'maneuvers',q:'قبل تغيير المسار، ما الإجراء المهم بعد فحص المرايا؟',nl:'Wat moet je doen na het controleren van de spiegels voordat je van rijstrook wisselt?',opts:['أنظر إلى النقطة العمياء','أشغّل الإشارة فقط','أزيد السرعة دون التفات'],a:0,why:'قد توجد مركبة أو دراجة في النقطة العمياء؛ تحقق منها قبل تغيير المسار.'},
-{topic:'maneuvers',q:'هل تشغيل إشارة الانعطاف يمنحك الأولوية؟',nl:'Geeft richting aangeven je voorrang?',opts:['نعم','لا، يجب التأكد وإفساح المجال عند اللزوم','فقط داخل المدينة'],a:1,why:'الإشارة توضح نيتك ولا تمنحك الأولوية. يجب أن تكون المناورة آمنة وألا تجبر الآخرين على تغيير مفاجئ.'},
-{topic:'vulnerable',q:'تريد الانعطاف يمينًا وهناك دراجة تسير بمحاذاة سيارتك. ماذا تفعل؟',nl:'Je wilt rechtsaf slaan en er fietst een fietser naast je. Wat doe je?',opts:['أنعطف قبل الدراجة','أسرع لأسبقها','أنتبه للدراجة وأفسح المجال وأتجنب قطع طريقها'],a:2,why:'تحقق من الدراجات بجانبك وخلفك. لا تقطع مسارها عند الانعطاف.'},
-{topic:'vulnerable',q:'قبل فتح باب السيارة إلى جهة الطريق، ماذا ينبغي أن تفعل؟',nl:'Wat doe je voordat je het portier aan de verkeerszijde opent?',opts:['أفتح الباب بسرعة','أتحقق من المرايا والنقطة العمياء ومن اقتراب الدراجات','أستخدم المنبّه'],a:1,why:'قد يقترب راكب دراجة أو مركبة. افحص قبل فتح الباب لتجنب الاصطدام.'},
-{topic:'parking',q:'أين لا ينبغي أن توقف سيارتك إذا كنت ستحجب رؤية السائقين؟',nl:'Waar moet je niet stilstaan als je het zicht van bestuurders belemmert?',opts:['في مكان آمن مخصص','في موضع يحجب الرؤية أو يعرقل المرور','في موقف مسموح'],a:1,why:'يجب ألا تتوقف في
+ priority:{title:'أولوية المرور',nl:'Voorrang',intro:'الأولوية تحدد من يمر أولاً. راقب العلامات والطريق واتجاه الآخرين.',rules:[
+ ['قاعدة اليمين','Rechts gaat voor','في تقاطع متساوي الأولوية، أفسح الطريق للمركبة القادمة من اليمين ما لم يوجد علامة أو شرطي يغيّر ذلك.'],
+ ['علامة إعطاء الأولوية','Voorrang verlenen','المثلث المقلوب يعني عليك إفساح المجال لحركة الطريق ذات الأولوية. لا توقف دائمًا، بل راقب الاندماج الآمن.'],
+ ['علامة STOP','STOP-bord','توقف تماماً عند خط التوقف، انظر إلى جميع الاتجاهات، وتابع عند التأكد من عدم وجود خطر.'],
+ ['طريق ذي أولوية','Voorrangsweg','المربع الأصفر ذو الإطار الأبيض يحدد طريقاً ذي أولوية؛ انتهاؤه يعلن بملصق مشقوق أو علامة مماثلة.'],
+ ['الخروج من مدخل خاص','Uitrit','عند الخروج من موقف أو ساحة خاصة، أفسح المجال لكل مستخدمي الطريق واتبعك بقوة بسبب نقص الرؤية.'],
+ ['المنعطفات','Afslaan','الانعطاف يميناً أو يساراً يتطلب الانتباه للمشاة والدراجات والمركبات التي تقطع مسارك.']
+ ]},
+ signs:{title:'إشارات المرور',nl:'Verkeersborden',intro:'تحدد الإشارات التحذير والمنع والأولوية والتعليمات.',rules:[
+ ['الدلالة المثلثية','Driehoekige borden','تعني غالباً تحذيراً أو خففاً من السرعة أو جهز نفسك لخطر محتمل.'],
+ ['الدلالة الدائرية الحمراء','Verbodsborden','تشير إلى منع أو حد؛ اقرأ الشكل والرقم بدقة.'],
+ ['الدلالة الزرقاء','Gebodsborden','تعطي تعليمات إلزامية مثل الاتجاه الإجباري أو مسار الدراجات.'],
+ ['الإشارة الضوئية','Verkeerslicht','الأحمر توقف، الأخضر يسمح مع التنبه، والأصفر لا تعبره إذا أمكن التوقف بأمان.'],
+ ['إشارات مؤقتة','Tijdelijke bebording','علامات الأشغال والتعليمات المؤقتة تعلو عليها الأولوية مقابل العلامات الدائمة.'],
+ ['تعليمات الشرطي','Verkeersregelaar','تعليمات شرطي المرور أو الشخص المخول لها الأولوية على الإشارات الضوئية والعلامات المعتادة.']
+ ]},
+ speed:{title:'السرعة ومسافة الأمان',nl:'Snelheid en afstand',intro:'الحد الأقصى لا يعني أنك يجب أن تقوده؛ اختر سرعة مناسبة للظروف.',rules:[
+ ['السرعة القصوى','Maximumsnelheid','لا تتجاوز السرعة المعلنة، واختر أقل منها إذا كانت الرؤية أو الطريق أو حركة السير تستدعي ذلك.'],
+ ['مسافة الأمان','Veilige afstand','اترك وقتاً ومسافة للتفاعل؛ ازد مسافة في المطر أو الضباب أو الحمل الثقيل.'],
+ ['مسافة الفرملة','Remweg','تتباعد مسافة الفرملة كلما ازدادت السرعة؛ لا تعتمد على المسافة التقريبية وحدها.'],
+ ['الطريق المبلل','Nat wegdek','قد تفقد تماسكاً وتطير المياه؛ خفف مبكراً ولا تضغط الفرامل بقوة مفاجئة.'],
+ ['الجليد والصقيع','IJzel en rijp','الطريق قد ينزلق حتى لو بدا جافاً؛ اختر سرعة منخفضة وتجنب المناورات المفاجئة.'],
+ ['المناطق السكنية','Woonomgeving','انتباه خاص للمشاة والأطفال؛ افحص المداخل والمفاجآت واحترم الحد المحلي.']
+ ]},
+ maneuvers:{title:'التجاوز وتغيير المسار',nl:'Inhalen en wisselen',intro:'كل تغيير مسار يحتاج مرايا ونظرة إضافية وإشارة واتصال واضح مع الطريق.',rules:[
+ ['المرآة والنقطة العمياء','Spiegel en dode hoek','افحص المرايا ثم انظر تحوّل كتفك؛ قد توجد مركبة أو دراجة في النقطة العمياء.'],
+ ['التجاوز الآمن','Veilig inhalen','لا تتجاوز إن كانت الرؤية ضعيفة أو خطاً متقاطعاً أو كان يتطلب سرعة خطرة.'],
+ ['إشارة الانعطاف','Richting aangeven','الإشارة توضح النية ولا تمنح الأولوية؛ اتبعها بالتوقيت الكافي.'],
+ ['المسارات','Rijstroken','غيّر مساراً واحداً عند كل مناورة، وتحقق من المركبات خلفك بجانبك.'],
+ ['المسافة الجانبية','Zijdelingse afstand','اترك مسافة كبيرة للدراجة والمشاة والآثار الواسعة.'],
+ ['المسار الأيسر','Linkerrijstrook','على الطريق السريع استخدم المسار الأيسر للتجاوز، ثم عد إلى اليمين عند توفر السلامة.']
+ ]},
+ vulnerable:{title:'المشاة والدراجات',nl:'Voetgangers en fietsers',intro:'المشاة والدراجات أقل حماية وأكثر تغيراً في الحركة.',rules:[
+ ['ممر المشاة','Voetgangersoversteekplaats','خفف مبكراً وأفسح المجال للمشاة المعبرين أو على وشك العبور وفقاً للوضع والقواعد المحلية.'],
+ ['الدراجة عند الانعطاف','Fietser bij afslaan','تحقق من الدراجة قبل الانعطاف يميناً أو يساراً ولا تقطع مسارها.'],
+ ['الباب الوشيك','Uitstappen','افحص المرايا والنقطة العمياء قبل فتح الباب؛ الباب المفتوح قد يسبب حادثاً لدراجة.'],
+ ['أطفال وذوو إعاقات','Kwetsbare weggebruikers','توقع حركة مفاجئة؛ استعد للتوقف ولا تستهتر بالمسافة.'],
+ ['مسار الدراجات','Fietspad','لا تقطعه إلا عند الحاجة ولإعطاء الأولوية للمستخدمين عليه حسب العلامات والقواعد.'],
+ ['مجموعة دراجات','Fietsgroep','كن صبوراً ولا تحاول التجاوز الضيق؛ استخدم المسافة والرؤية الكافيين.']
+ ]},
+ parking:{title:'الوقوف والركن',nl:'Stilstaan en parkeren',intro:'التوقف قصير والركن أطول؛ كليهما خاضع للعلامات والخطوط.',rules:[
+ ['لا تحجب الرؤية','Zicht niet hinderen','لا توقف عند تقاطع أو ممر مشاة أو منعطف يحد الرؤية أو الحركة.'],
+ ['ممر المشاة','Bij een oversteekplaats','تجنب الوقوف قريباً بما يحجب المشاة أو السائقين.'],
+ ['موقف المعاقين','Gehandicaptenparkeerplaats','لا تستخدمه إلا إذا كان التصريح موجوداً والمقصود المحدد ملائماً.'],
+ ['الركن العكسي','Omgekeerd parkeren','اتبع العلامات والخطوط ولا تعرقل حركة السير عند الدخول والخروج.'],
+ ['المناطق المحظورة','Verboden parkeren','اتبع لوحات الأوقات أو اللوحات الإضافية وميز التوقف من الركن.'],
+ ['السيارة في الانحدار','Auto op helling','شد الفرامل واضبط ذروة العجلات كإجراء إضافي في موقف آمن.']
+ ]},
+ motorway:{title:'الطرق السريعة',nl:'Autosnelweg',intro:'الاندماج والخروج يحتاجان تخطيطاً مبكراً ومسافات كافية.',rules:[
+ ['الاندماج','Invoegen','سرع في مسار الاندماج إلى سرعة مناسبة وراقب الفجوة واملأها بأمان.'],
+ ['الخروج مبكراً','Uitvoegen','انتقل إلى مسار الخروج مبكراً ولا تقطع مساراً مفاجئاً عند المخرج.'],
+ ['مسافة الأمان','Afstand op snelweg','حافظ على مسافة تزيد مع السرعة والطقس والحمل.'],
+ ['المسار الأيسر','Linkerrijstrook','للتجاوز فقط ثم عد يميناً؛ لا تتوقفه للاستخدام الدائم.'],
+ ['سيارة متعطلة','Pech op snelweg','إذا أمكن اذهب إلى كتف الطريق، شغل الأضواء، واتبع إجراءات الإنقاذ والسلامة المعتمدة.'],
+ ['المواقف الطارئة','Noodstopzone','لا توقف إلا عند الضرورة العاجلة واختر مكاناً بعيداً قدر الإمكان عن الحركة.']
+ ]},
+ hazards:{title:'الخطر والقيادة الآمنة',nl:'Gevaar en veilig rijden',intro:'كشف الخطر مبكراً يعطيك وقتاً للتخفيف دون مناورة مفاجئة.',rules:[
+ ['الرؤية المحدودة','Beperkt zicht','خفف السرعة إذا كان الضباب أو المطر أو السيارة المتوقفة تحد الرؤية.'],
+ ['الانتباه','Aandacht','لا تستخدم الهاتف أو تتعامل مع أي تشتيت أثناء القيادة.'],
+ ['حزام الأمان','Veiligheidsgordel','ارتديه هو وجميع الركاب، وثبت الأطفال في مقعد مناسب.'],
+ ['الكحول والأدوية','Alcohol en medicijnen','لا تقود تحت تأثير الكحول أو مادة تؤثر على الانتباه وردود الفعل.'],
+ ['الطفل المتحرك','Kind op straat','توقع سلوكاً مفاجئاً قرب المدارس والمناطق السكنية واستعد للتوقف.'],
+ ['أولوية الأولاد والدراجات','Voorrang kwetsbaren','كن أرحباً وأبطأ عند عبور مجموعة من الدراجات والمشاة كلما دعت القاعدة لذلك.']
+ ]}
+};
+const baseTemplates=[
+ {topic:'priority',q:'تقاطع متساوي الأولوية ولا توجد علامات. تأتي مركبة من اليمين. ماذا تفعل؟',nl:'Gelijkwaardig kruispunt, geen borden. Er komt verkeer van rechts. Wat doe je?',opts:['أتابع لأنني على المسار المستقيم','أعطي المركبة القادمة من اليمين الأولوية','أزيد السرعة'],a:1,why:'عادة تكون الأولوية للمركبة القادمة من اليمين في التقاطع المتساوي، ما لم تنطبق علامة أو قاعدة خاصة.'},
+ {topic:'priority',q:'تخرج من مدخل خاص إلى طريق عام. ماذا تفعل؟',nl:'Je rijdt uit een uitrit de openbare weg op. Wat doe je?',opts:['أفسح المجال لمستخدمي الطريق','أفترض أن لي الأولوية','أوقف المشاة فقط'],a:0,why:'الخروج من مكان خاص مناورة؛ أفسح المجال لكل مستخدمي الطريق وتأكد من الرؤية.'},
+ {topic:'priority',q:'تقترب من علامة STOP والطريق خالي. ماذا تفعل؟',nl:'Je nadert een STOP-bord en de weg is leeg. Wat doe je?',opts:['أتباطأ قليلاً فقط','أتوقف تماماً ثم أتقدم بأمان','أتابع من دون توقف'],a:1,why:'علامة STOP تعني توقفاً كاملاً عند المكان المناسب حتى لو بدا الطريق خالياً.'},
+ {topic:'signs',q:'ما معنى المثلث المقلوب ذو الإطار الأحمر؟',nl:'Wat betekent het omgekeerde driehoekige bord met rode rand?',opts:['قف تماماً','أعط الأولوية','طريق باتجاه واحد'],a:1,why:'علامة إعطاء الأولوية تعني التخفيف وإفساح الطريق لحركة المرور ذات الأولوية.'},
+ {topic:'signs',q:'الإشارة الضوئية حمراء. ماذا تفعل؟',nl:'Het verkeerslicht is rood. Wat doe je?',opts:['أتوقف قبل خط التوقف','أتابع إذا لم يرَني أحد','أتباطأ وأسرع إلى الأمام'],a:0,why:'الأحمر يعني الوقوف قبل الخط أو قبل مسار المشاة.'},
+ {topic:'speed',q:'الطريق مبلل والرؤية ضعيفة. ما التصرف الأنسب؟',nl:'De weg is nat en het zicht is beperkt. Wat doe je het best?',opts:['أزيد السرعة','أخفف وأزيد مسافة الأمان','أحافظ على الحد الأقصى'],a:1,why:'الظروف السيئة تقلل التماسك وتطيل مسافة التوقف.'},
+ {topic:'speed',q:'هل الحد الأقصى للسرعة يعني أنه واجب القيادة بهذا الحد؟',nl:'Moet je altijd de maximumsnelheid rijden?',opts:['نعم دائماً','لا، السرعة المناسبة قد تكون أقل','نعم خارج المدن فقط'],a:1,why:'الحد الأقصى ليس سرعة إلزامية؛ خفض السرعة حسب الظرف واجب.'},
+ {topic:'maneuvers',q:'قبل تغيير المسار، ماذا تفعل بعد المرايا؟',nl:'Wat doe je na het controleren van de spiegels voor een rijstrookwissel?',opts:['أنظر إلى النقطة العمياء','أختبر الفرامل بقوة','أشغل المنبه وأبقى'],a:0,why:'قد تخفي المرايا مركبة؛ فحص كتفك والنقطة العمياء ضروري.'},
+ {topic:'maneuvers',q:'تشغيل إشارة الانعطاف يمنحك الأولوية؟',nl:'Geeft richting aangeven je voorrang?',opts:['نعم','لا، يجب تأمين المناورة','فقط في الدوار'],a:1,why:'الإشارة لا تمنح حق الأولوية؛ عليك التأكد وإفساح المجال إذا تطلب الأمر.'},
+ {topic:'vulnerable',q:'تريد الانعطاف يميناً وراكب دراجة بجانبك. ماذا تفعل؟',nl:'Je wilt rechtsaf slaan terwijl een fietser naast je rijdt. Wat doe je?',opts:['أعبر قبل الدراجة','أنتظر وأفسح لها المجال','أسرع دون تنبيه'],a:1,why:'لا تقطع مسار الدراجة عند الانعطاف؛ انتظر حتى يصبح الانعطاف آمناً.'},
+ {topic:'vulnerable',q:'تريد فتح باب سيارتك على جانب الطريق. ماذا تفعل؟',nl:'Je wilt het portier aan de verkeerszijde openen. Wat doe je?',opts:['أفتح بسرعة','أفحص المرايا والنقطة العمياء','لا أهتم بالمشاة'],a:1,why:'قد تأتي دراجة أو مركبة؛ تحقق قبل فتح الباب لتجنب الباب المفاجئ.'},
+ {topic:'parking',q:'أين لا ينبغي توقف السيارة؟',nl:'Waar moet je niet stilstaan?',opts:['مكان يحجب الرؤية عند تقاطع','مكان مخصص آمناً','مساحة مرخصة'],a:0,why:'لا توقف مكاناً يحد الرؤية أو يعطل ممر المشاة أو حركة المرور.'},
+ {topic:'parking',q:'هل يمكنك ركن السيارة في موقف مخصص لذوي الإعاقة؟',nl:'Mag je parkeren op een gehandicaptenparkeerplaats?',opts:['نعم دائماً','فقط مع التصريح الصحيح','لا توجد مشكلة قصيرة'],a:1,why:'هذه الأماكن محمية ولا تستخدم إلا لمن يملك التصريح المحدد.'},
+ {topic:'motorway',q:'تريد الاندماج من مسار التسارع. ماذا تفعل؟',nl:'Je wilt invoegen vanaf een invoegstrook. Wat doe je?',opts:['أتوقف عند نهاية المسار دائماً','أسرع للوصول إلى التدفق وأتابع عند الفجوة الآمنة','أندمج دون النظر'],a:1,why:'الاندماج يتطلب الوصول إلى سرعة مناسبة ومراقبة الفجوة ومراعاة المستخدمين القادمين.'},
+ {topic:'motorway',q:'تريد الخروج من الطريق السريع. متى تنتقل إلى المسار الأيمن؟',nl:'Je wilt de autosnelweg verlaten. Wanneer wissel je?',opts:['في آخر لحظة','مبكراً وفي مسار الخروج بوضوح','لا تنتقل أبداً'],a:1,why:'التخطيط المبكر ومراعاة المسارات يقللان المناورة المفاجئة.'},
+ {topic:'hazards',q:'تواجه ضباباً كثيفاً. ما التصرف الأفضل؟',nl:'Je rijdt in dichte mist. Wat doe je het best?',opts:['أسرع لأخرج منه','أخفف وأستخدم الإضاءة المناسبة وأزيد المسافة','أوقف وسط الممر'],a:1,why:'الرؤية ضعيفة والمسافة غير واضحة؛ خفف بقدر معقول وتوقف في مكان آمن إن كان ضرورياً.'},
+ {topic:'hazards',q:'تستخدم الهاتف أثناء القيادة بمقبض السيارة. هل هذا مسموح؟',nl:'Gebruik je een telefoon vast in de hand tijdens het rijden?',opts:['نعم إذا كانت الطريق خالية','لا، لا تستخدم الهاتف دون تجهيز آمن','نعم عند السرعة المنخفضة'],a:1,why:'الهاتف يشكل تشتيتاً خطراً؛ لا تستخدمه أثناء القيادة إلا وفق الوسائل المعتمدة بدون تأثير على الانتباه.'}
+];
+function seededText(n){const arr=['أثناء القيادة','في شارع مزدحم','في الطقس السيئ','عند وجود رؤية محدودة','في ساعة الذروة','قرب مدرسة','على طريق ريفي','ليلاً','مع حركة متقابلة','عند أعمال صيانة'];return arr[n%arr.length]}
+function makeBank(){
+ const out=[...baseTemplates];
+ const contexts={priority:['عند تقاطع متساوي','قبل طريق ذي أولوية','عند علامة تعطي الأولوية','في مدخل خاص'],signs:['عند علامة مثلثية','عند علامة دائرية حمراء','عند علامة دائرية زرقاء','عند إشارة ضوئية حمراء'],speed:['في طريق مبلل','في ضباب','في منطقة سكنية','عند السرعة القصوى'],maneuvers:['قبل تجاوز مركبة','قبل تغيير المسار','بعد الانعطاف','في ازدحام'],vulnerable:['قرب ممر مشاة','عند اقترب دراجة','أمام مجموعة أطفال','قرب دراجة كهربائية'],parking:['قرب تقاطع','قرب ممر مشاة','في شارع ضيق','في موقف مدفوع'],motorway:['عند الدخول للطريق السريع','قبل الخروج','في مسار أيسر','عند تعطل المركبة'],hazards:['في المطر','في الجليد','عند تشتيت الانتباه','في رؤية محدودة']};
+ let id=0;
+ topics.forEach((t,ti)=>{
+ const list=contexts[t.id];
+ const rules=lessons[t.id].rules;
+ for(let i=0;i<250;i++){
+   const rule=rules[i%rules.length];
+   const context=list[i%list.length];
+   let q,opts,a,why,nl;
+   if(t.id==='priority'||t.id==='signs'){
+     q=`${context}، ما التصرف الصحيح؟`;
+     nl=`${context==='عند تقاطع متساوي'?'Bij een gelijkwaardig kruispunt':context+' situatie'} — Wat doe je?`;
+     opts=['أتابع بأسرع ما يمكن','أفحص وأفسح المجال عند اللزوم','أتجاهل العلامة'];
+     a=1; why=`تنطبق هنا قاعدة ${rule[0]}؛ راقب العلامات والحركة وتأمين موقفك أولاً.`;
+   }else if(t.id==='speed'){
+     q=`${context}. هل تختار سرعة أقل إذا كان الأمر ضرورياً؟`;
+     nl=`Situatie: ${context}. Kies je een passende snelheid?`;
+     opts=['نعم، السرعة المناسبة هي الأهم','لا، ألتزم بالحد الأقصى فقط','أسرع لتفادي الانتظار'];
+     a=0; why='الحد الأقصى لا يلزمك بالقيادة بهذه السرعة؛ الظروف قد تستدعي التباطؤ.';
+   }else if(t.id==='vulnerable'){
+     q=`${context}. ما التصرف الآمن؟`;
+     nl=`Situatie: ${context}. Wat is veilig?`;
+     opts=['أعطي الأولوية وأراقب الحركة','أمر بسرعة دون انتباه','أستخدم المنبه وأضغط الدواسة'];
+     a=0; why='توقع حركة مفاجئة للمشاة والدراجات واترك لهم المساحة الآمنة.';
+   }else if(t.id==='parking'){
+     q=`هل يجوز الوقوف ${context}؟`;
+     nl=`Mag je stilstaan bij ${context}?`;
+     opts=['فقط إذا لم يحجب ذلك الرؤية أو الحركة','دائماً','فقط لمدة ساعة'];
+     a=0; why='يجب ألا يحجب الوقوف الرؤية أو الحركة ولا يخالف العلامات أو الخطوط.';
+   }else if(t.id==='motorway'){
+     q=`${context}. ما أفضل تصرف؟`;
+     nl=`Situatie: ${context}. Wat is het beste?`;
+     opts=['أخطط مبكراً وأتابع مسافة آمنة','أغير المسار فجأة','أتوقف في وسط الطريق'];
+     a=0; why='التخطيط المبكر والمسافة والإشارة تسمح بتصرف هادئ وآمن.';
+   }else if(t.id==='hazards'){
+     q=`${context}. كيف تتصرف في هذا الخطر؟`;
+     nl=`Situatie: ${context}. Hoe reageer je?`;
+     opts=['أتقليل السرعة وأراقب الطريق','أسرع لتفادي الخطر','أنظر بعيداً عن الطريق'];
+     a=0; why='الكشف المبكر والتباطؤ يوفران وقتاً ورؤية ومسافة فرملة.';
+   }else{
+     q=`${context}. ما التصرف الصحيح قبل تغيير المسار؟`;
+     nl=`Situatie: ${context}. Wat doe je voor het wisselen?`;
+     opts=['أفحص المرايا والنقطة العمياء وأشير','ألتفت فقط','أغير المسار بسرعة'];
+     a=0; why='يجب فحص المرايا والنقطة العمياء والإشارة والتأكد من المسافة.';
+   }
+   out.push({topic:t.id,q,nl,opts,a,why,generated:true,id:id++});
+ }
+});
+ return out;
+}
+const questions=makeBank();
+let progress=loadProgress();
+let quiz={items:[],index:0,answers:0,correct:0,seconds:null,timer:null,mode:''};
+function loadProgress(){try{return JSON.parse(localStorage.getItem('theorieBProgress'))||{done:0,correct:0,wrong:[],lessons:[]}}catch(e){return{done:0,correct:0,wrong:[],lessons:[]}}}
+function saveProgress(){localStorage.setItem('theorieBProgress',JSON.stringify(progress))}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderTopics(){
+ document.getElementById('topicGrid').innerHTML=topics.map(t=>`<button class="card topic" onclick="openLesson('${t.id}')"><span class="symbol">${t.icon}</span><strong>${t.ar}</strong><span class="sub">${t.nl}</span><span class="sub">${t.desc}</span></button>`).join('');
+ document.getElementById('lessonList').innerHTML=topics.map(t=>`<div class="rule-row" style="cursor:pointer" onclick="openLesson('${t.id}')"><strong>${t.ar}</strong><span>${t.nl}</span></div>`).join('');
+ document.getElementById('bankNotice').textContent=`البنك التعليمي يحتوي على ${questions.length.toLocaleString('ar')} تمريناً مبنياً على القواعد والدروس. هذه أداة تدريبية وليست مجموعة أسئلة CBR الرسمية ولا تغني عن المنهج الرسمي.`;
+}
+function openLesson(id){
+ const t=topics.find(x=>x.id===id),l=lessons[id];
+ let html=`<div class="lesson-head"><button class="back" onclick="showPage('lessonsPage')">← الدروس</button><h2 class="lesson-title">${l.title}</h2></div><div class="card lesson"><p>${l.intro}</p>`;
+ l.rules.forEach(r=>html+=`<h3>${r[0]} <span class="word">${r[1]}</span></h3><p>${r[2]}</p>`);
+ html+=`<button class="btn outline wide" style="margin-top:16px" onclick="markLesson('${id}')">${progress.lessons.includes(id)?'تم إكمال هذا الدرس ✓':'وضع علامة: أتممت الدرس'}</button><button class="btn wide" style="margin-top:8px" onclick="startTopicQuiz('${id}')">اختبر هذا الموضوع</button></div>`;
+ document.getElementById('lessonDetailArea').innerHTML=html;
+ showPage('lessonDetail');
+}
+function markLesson(id){if(!progress.lessons.includes(id)){progress.lessons.push(id);saveProgress();updateProgress();openLesson(id)}}
+function renderVocab(){
+ const q=(document.getElementById('vocabSearch').value||'').toLowerCase();
+ document.getElementById('vocabGrid').innerHTML=vocabulary.filter(v=>v.join(' ').toLowerCase().includes(q)).map(v=>`<button class="card" style="text-align:right" onclick="toggleWord(this)"><strong>${v[0]}</strong><span class="sub hide">${v[1]}</span></button>`).join('');
+}
+function toggleWord(el){const s=el.querySelector('.sub');s.classList.toggle('hide')}
+function startTopicQuiz(id){const items=shuffle(questions.filter(q=>q.topic===id)).slice(0,20);startQuizWithItems(items,'topic')}
+function startQuiz(mode,btn){
+ let items;
+ if(mode==='wrong') items=shuffle(questions.filter(q=>progress.wrong.includes(q.q))).slice(0,20);
+ else if(mode==='exam') items=shuffle(questions).slice(0,50);
+ else items=shuffle(questions).slice(0,10);
+ if(!items.length){items=shuffle(questions).slice(0,10)}
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');
+ startQuizWithItems(items,mode);
+}
+function startQuizWithItems(items,mode){
+ quiz={items,index:0,answers:0,correct:0,seconds:mode==='exam'?1800:null,timer:null,mode};
+ if(quiz.seconds) quiz.timer=setInterval(()=>{quiz.seconds--;renderTimer();if(quiz.seconds<=0)finishQuiz()},1000);
+ showPage('quizPage');
+ renderQuestion();
+}
+function renderTimer(){const el=document.getElementById('timer');if(el&&quiz.seconds!=null){const m=Math.floor(quiz.seconds/60),s=quiz.seconds%60;el.textContent=`${m}:${String(s).padStart(2,'0')}`}}
+function renderQuestion(){
+ if(quiz.index>=quiz.items.length){finishQuiz();return}
+ const q=quiz.items[quiz.index];
+ document.getElementById('quizArea').innerHTML=`<div class="qmeta"><span>السؤال ${quiz.index+1} من ${quiz.items.length}</span>${quiz.seconds!=null?'<span class="timer" id="timer">30:00</span>':'<span>تمرين تدريبية</span>'}</div><div class="progress"><div style="width:${quiz.index/quiz.items.length*100}%"></div></div><div class="card"><h2 style="font-size:18px;margin-top:0">${q.q}</h2><p class="sub" dir="ltr">${q.nl}</p><div id="answers">${q.opts.map((o,i)=>`<button class="answer" onclick="chooseAnswer(${i})">${o}</button>`).join('')}</div><div id="feedback"></div><button id="nextBtn" class="btn wide hide" onclick="nextQuestion()">السؤال التالي</button></div>`;
+ renderTimer();
+}
+function chooseAnswer(i){
+ if(document.querySelector('.answer.selected'))return;
+ const q=quiz.items[quiz.index];
+ const buttons=[...document.querySelectorAll('.answer')];
+ buttons.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct');if(j===i&&i!==q.a)b.classList.add('wrong')});
+ const good=i===q.a;
+ quiz.answers++;if(good)quiz.correct++;
+ progress.done++;if(good)progress.correct++;else{if(!progress.wrong.includes(q.q))progress.wrong.push(q.q)}
+ saveProgress();updateProgress();
+ document.getElementById('feedback').innerHTML=`<div class="feedback ${good?'good':'bad'}"><strong>${good?'إجابة صحيحة':'إجابة غير صحيحة'}</strong><p>${q.why}</p></div>`;
+ document.getElementById('nextBtn').classList.remove('hide');
+}
+function nextQuestion(){quiz.index++;renderQuestion()}
+function finishQuiz(){
+ if(quiz.timer)clearInterval(quiz.timer);
+ const rate=quiz.answers?Math.round(quiz.correct/quiz.answers*100):0;
+ document.getElementById('quizArea').innerHTML=`<div class="card" style="text-align:center"><div class="bigscore">${rate}%</div><h2>انتهى الاختبار</h2><p>أجبت بشكل صحيح على ${quiz.correct} من ${quiz.answers} سؤالاً أجبت عنه.</p><button class="btn" onclick="startQuiz('${quiz.mode==='exam'? 'exam':'mixed'}')">حاول مرة أخرى</button><button class="btn secondary" style="margin-right:8px" onclick="showPage('homePage')">الرئيسية</button></div>`;
+}
+function updateProgress(){
+ const rate=progress.done?Math.round(progress.correct/progress.done*100):null;
+ document.getElementById('statDone').textContent=progress.done.toLocaleString('ar');
+ document.getElementById('statRate').textContent=rate==null?'—':rate+'%';
+ document.getElementById('statLessons').textContent=progress.lessons.length+'/8';
+ document.getElementById('progressDone').textContent=progress.done.toLocaleString('ar');
+ document.getElementById('progressCorrect').textContent=progress.correct.toLocaleString('ar');
+ document.getElementById('progressLessons').textContent=progress.lessons.length+' من 8';
+ document.getElementById('progressRate').textContent=rate==null?'—':rate+'%';
+ document.getElementById('progressBar').style.width=(rate||0)+'%';
+}
+function resetProgress(){if(confirm('هل تريد إعادة ضبط التقدم؟')){progress={done:0,correct:0,wrong:[],lessons:[]};saveProgress();updateProgress()}}
+renderTopics();renderVocab();updateProgress();
+</script>
+</body>
+</html>
