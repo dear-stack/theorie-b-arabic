@@ -9,43 +9,64 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <title>نظري B | Theorie B</title>
   <style>
-    :root{--ink:#172a27;--muted:#64736f;--bg:#f3f6f4;--card:#fff;--green:#155e4b;--green2:#dff3e9;--line:#dbe4df;--red:#b83d3d;--amber:#9a6510}
+    :root{--ink:#172a27;--muted:#64736f;--bg:#f3f6f4;--card:#fff;--green:#155e4b;--green2:#dff3e9;--line:#dbe4df;--red:#b83d3d;--amber:#9a6510;--blue:#e8f2ff}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.55}
     button,input{font:inherit}button{cursor:pointer;border:0}.app{max-width:920px;margin:auto;min-height:100vh;padding-bottom:82px}
     .hero{background:linear-gradient(130deg,#123c35,#20745b);color:#fff;padding:22px 18px 20px;border-radius:0 0 25px 25px}.topline,.section-head,.lesson-head,.qmeta,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .app-header{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#fffffff5;border-bottom:1px solid #e8eeea;box-shadow:0 3px 14px #142b2410;backdrop-filter:blur(12px)}
+    .menu-button,.logo-button{background:transparent;color:var(--ink);padding:7px;border-radius:10px;font-size:22px}.logo-button{display:flex;align-items:center;gap:6px;color:var(--green);font-size:13px;font-weight:800;white-space:nowrap}.logo-button svg{width:34px;height:34px}
+    .header-tabs{display:flex;gap:4px;background:#f0f4f2;border-radius:12px;padding:3px}    .header-tabs button{background:transparent;color:var(--muted);font-weight:700;font-size:11px;padding:8px 7px;border-radius:9px;white-space:nowrap}.header-tabs button.active{background:#fff;color:var(--green);box-shadow:0 1px 5px #142b2415}.logo-button span{display:none}
+    .drawer-scrim{position:fixed;inset:0;z-index:25;background:#142b2466}.drawer{position:absolute;top:0;bottom:0;right:0;width:min(310px,86vw);background:#fff;padding:20px;box-shadow:-8px 0 24px #142b2425}.drawer h2{margin:4px 0 15px}.drawer button{display:block;width:100%;text-align:right;padding:12px;margin:5px 0;background:#f5f8f6;border-radius:10px;color:var(--ink);font-weight:650}
     .logo{font-weight:800}.pill{background:#ffffff20;border:1px solid #ffffff42;border-radius:99px;padding:5px 10px;font-size:12px}.hero h1{font-size:26px;line-height:1.25;margin:17px 0 7px}.hero p{color:#d9eee7;margin:0}
     .overall{margin-top:15px}.overall-label{display:flex;justify-content:space-between;font-size:12px;color:#e3f3ed}.progress{height:8px;background:#dfe8e3;border-radius:10px;overflow:hidden;margin:8px 0}.progress div{height:100%;background:#238363;width:0;transition:width .25s}.hero .progress{background:#ffffff30}.hero .progress div{background:#8ee0b6}
     .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{background:#ffffff16;border:1px solid #ffffff28;border-radius:13px;padding:8px}.stat strong{display:block;font-size:18px}.stat span{font-size:11px;color:#d9eee7}
+    .profile-stats .stat{background:#fff;border-color:var(--line);color:var(--ink)}.profile-stats .stat span{color:var(--muted)}
     .content{padding:16px}.section-head{margin:8px 0 12px}.section-head h2{font-size:19px;margin:0}.sub{color:var(--muted);font-size:13px}
+    .filters{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.filter-chip{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:99px;color:var(--muted);padding:8px 14px;font-size:13px}.filter-chip.active{background:#155e4b;color:#fff;border-color:#155e4b}
+    .exam-list{display:grid;grid-template-columns:1fr;gap:14px}.exam-card{overflow:hidden;padding:0;border-radius:20px}.exam-art{position:relative;display:grid;place-items:center;height:150px;background:linear-gradient(135deg,#e9f4f0,#eaf1fa)}.exam-art svg{width:100%;height:100%;max-width:380px}.exam-badge{position:absolute;top:12px;right:12px;background:#172a27d9;color:#fff;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:750}.exam-body{padding:15px}.exam-meta{display:flex;align-items:center;gap:13px;font-size:13px;color:var(--muted)}.question-count{background:var(--blue);color:#23588a;padding:5px 10px;border-radius:99px;font-weight:750}.exam-title{font-size:18px;margin:12px 0 4px}.exam-description{color:var(--muted);font-size:13px;line-height:1.55;min-height:40px;margin:0 0 14px}.exam-start{background:#228451;border-radius:12px;padding:12px;font-weight:800}.exam-count-note{font-size:11px;color:var(--muted);margin:7px 0 0}
+    .exam-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.exam-topbar{position:sticky;top:60px;z-index:8;background:#fff;padding:12px;border-radius:14px;box-shadow:0 2px 10px #142b2412;margin-bottom:12px}.question-nav{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:12px 0}.question-nav button{background:#f1f5f2;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 4px;font-size:12px}.question-nav button.answered{background:#dff3e9;border-color:#7cbd99}.question-nav button.current{outline:2px solid #155e4b}.exam-actions{display:flex;gap:8px}.exam-actions button{flex:1}
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 12px #142b2410}
     .path{border:1px solid var(--line);border-radius:17px;background:#fff;padding:15px;margin-bottom:12px}.path h2{font-size:17px;margin:0}.path p{margin:4px 0 12px}.topic{min-height:133px;display:flex;flex-direction:column;gap:6px;text-align:right}.topic-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.symbol{width:39px;height:39px;display:grid;place-items:center;background:var(--green2);border-radius:12px;font-size:20px}.topic strong{font-size:14px}.topic .sub{font-size:12px}.topic-progress{height:5px;background:#e6ece8;border-radius:8px;overflow:hidden;margin-top:auto}.topic-progress span{display:block;height:100%;background:#238363}
     .btn{background:var(--green);color:#fff;border-radius:12px;padding:11px 14px;font-weight:700}.btn.secondary{background:#e8efeb;color:var(--ink)}.btn.outline{background:#fff;color:var(--green);border:1px solid var(--line)}.btn.danger{background:#fff0ef;color:#a93333}.btn:disabled{opacity:.45;cursor:default}.wide{width:100%}.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-    .nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#fffffff2;border-top:1px solid var(--line);backdrop-filter:blur(12px)}.navinner{max-width:920px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}.nav button{padding:8px 3px 10px;background:transparent;color:var(--muted);font-size:11px}.nav button b{display:block;font-size:19px}.nav button.active{color:var(--green);font-weight:800}
+    .nav{display:none}
     .page{display:none}.page.active{display:block}.lesson-head{justify-content:flex-start;margin-bottom:12px}.back{background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 12px}.lesson-title{font-size:21px;margin:0}.lesson h3{font-size:16px;margin:12px 0 4px}.lesson p{margin:6px 0}.rule{padding:12px 0;border-bottom:1px solid var(--line)}.rule:last-child{border-bottom:0}
     .note{background:#e7f3ed;border-right:4px solid var(--green);padding:11px;border-radius:10px;margin:12px 0}.answer{display:block;width:100%;text-align:right;background:#fff;border:1px solid var(--line);padding:11px;border-radius:12px;margin:8px 0}.answer.selected{border-color:var(--green);background:#edf8f2}.answer.correct{border-color:#29835d;background:#e5f7ed}.answer.wrong{border-color:#c65050;background:#fff0ef}
     .feedback{padding:12px;border-radius:12px;margin:10px 0;background:#f0f4f2}.feedback.good{background:#e2f5e9}.feedback.bad{background:#fff0ef}.bigscore{font-size:36px;font-weight:800;color:var(--green)}.word{display:inline-block;background:#edf2ef;border-radius:8px;padding:3px 8px;margin:3px;font-size:12px}.listrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border-bottom:0}
     .notice{font-size:12px;color:var(--muted);padding:12px 3px}.search{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}.timer{font-weight:800;color:#fff;background:#a33232;border-radius:10px;padding:5px 10px;font-variant-numeric:tabular-nums}.timer.safe{background:#0d4d3c}.art{width:100%;max-height:150px;display:block;margin:2px auto 10px}.art.small{width:74px;height:62px;margin:0}.artbox{display:flex;align-items:center;justify-content:center;min-height:85px;background:#f5f8f6;border-radius:12px;margin:10px 0;padding:7px}.sign-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sign-item{text-align:center;padding:9px 5px}.sign-item .art{height:70px}.sign-item strong{display:block;font-size:12px}.hide{display:none!important}.type-label{font-size:11px;color:var(--muted);margin:0 0 4px}.review-item{border-top:1px solid var(--line);padding:12px 0}.tag{font-size:11px;background:#edf2ef;border-radius:99px;padding:3px 8px;color:#40524b}
     footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
-    @media(min-width:650px){.hero{padding:28px}.content{padding:22px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero h1{font-size:32px}.sign-grid{grid-template-columns:repeat(4,1fr)}}
+    @media(min-width:420px){.logo-button span{display:inline}.header-tabs button{font-size:12px;padding:8px 9px}}
+    @media(min-width:650px){.hero{padding:28px}.content{padding:22px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.exam-list{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:32px}.sign-grid{grid-template-columns:repeat(4,1fr)}}
   </style>
 </head>
 <body>
 <div class="app">
-  <header class="hero">
-    <div class="topline"><div class="logo">🚘 Theorie B · نظري B</div><span class="pill">تعلم دون اتصال</span></div>
-    <h1>استعدّ لنظري القيادة الهولندي<br>بالعربية والهولندية</h1>
-    <p>سبعة محاور عملية، تدريب مصوّر، ومحاكاة من مرحلتين.</p>
-    <div class="overall"><div class="overall-label"><span>إتقان المحاور</span><strong id="overallPct">0%</strong></div><div class="progress"><div id="overallBar"></div></div></div>
-    <div class="stats"><div class="stat"><strong id="statDone">0</strong><span>إجابات مسجلة</span></div><div class="stat"><strong id="statRate">—</strong><span>دقة الإجابة</span></div><div class="stat"><strong id="statLessons">0/7</strong><span>محاور مكتملة</span></div></div>
+  <header class="app-header">
+    <button class="menu-button" aria-label="فتح القائمة" onclick="toggleDrawer(true)">☰</button>
+    <div class="header-tabs"><button id="studyTab" class="active" onclick="showStudy()">الدراسة والقواعد</button><button id="examsTab" onclick="showExams()">الامتحانات</button><button id="profileTab" onclick="showProfile()">حسابي</button></div>
+    <div class="logo-button"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="20" fill="none" stroke="#155e4b" stroke-width="5"/><circle cx="32" cy="36" r="5" fill="#155e4b"/><path d="M32 31V17M17 29l11 5m19-5-11 5M24 13 32 7l9 6-9 5zM32 17l-15-5m15 5 15-5" fill="none" stroke="#155e4b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 13v7" stroke="#df4040" stroke-width="3"/></svg><span>Theorie B</span></div>
   </header>
+  <div id="drawer" class="drawer-scrim hide" onclick="if(event.target===this)toggleDrawer(false)"><aside class="drawer"><h2>التنقل والتصفية</h2><button onclick="showStudy();toggleDrawer(false)">الدراسة والقواعد</button><button onclick="filterExams('all');showExams();toggleDrawer(false)">كل الامتحانات</button><button onclick="filterExams('mock');showExams();toggleDrawer(false)">الفحوصات الشاملة</button><button onclick="filterExams('special');showExams();toggleDrawer(false)">اختبارات الأقسام</button><button onclick="showPage('vocabPage');renderVocab();toggleDrawer(false)">مصطلحات الطريق</button><button onclick="openReview('wrong');toggleDrawer(false)">مراجعة الأخطاء</button></aside></div>
   <main class="content">
-    <section id="homePage" class="page active">
-      <div class="section-head"><h2>مسار 1 · الدراسة حسب المحور</h2><span class="sub">Leren & oefenen</span></div>
-      <div class="grid" id="topicGrid"></div>
-      <div class="section-head" style="margin-top:20px"><h2>مسار 2 · امتحان CBR تجريبي</h2><span class="sub">25 + 40 سؤالاً</span></div>
-      <div class="path"><p>ابدأ بـ25 سؤال إدراك مخاطر (8 ثوانٍ لكل سؤال)، ثم 40 سؤال معرفة وفهم. هذا تدريب غير رسمي وليس امتحاناً أو بنك أسئلة CBR الرسمي.</p><button class="btn wide" onclick="startMockExam()">ابدأ المحاكاة الشاملة · 65 سؤالاً</button></div>
+    <section id="studyPage" class="page active">
+      <div class="section-head"><h2>الدراسة والقواعد</h2><span class="sub">قواعد مصوّرة · Verkeersregels</span></div>
+      <p class="notice">ابدأ بالقسم الذي تريد دراسته. كل بطاقة تعرض عدد القواعد التعليمية الموجودة وتقدّمك فيها. كتالوج اللوحات الحالي تعليمي ومختصر، وليس النسخة الرسمية الكاملة ذات 140 لوحة.</p>
+      <div class="grid" id="studyGrid"></div>
+    </section>
+    <section id="homePage" class="page">
+      <div class="section-head"><h2>اختبارات النظري · Theorie-examens</h2><span class="sub">تدريب دون اتصال</span></div>
+      <div class="filters" role="group" aria-label="تصفية الامتحانات"><button class="filter-chip active" data-filter="all" onclick="filterExams('all')">الكل</button><button class="filter-chip" data-filter="mock" onclick="filterExams('mock')">الفحوصات الشاملة</button><button class="filter-chip" data-filter="special" onclick="filterExams('special')">الأقسام المتخصصة</button></div>
+      <div id="examGrid" class="exam-list"></div>
+      <details class="path"><summary>المحاور التعليمية والمراجعة السريعة</summary><p class="sub">انتقل إلى رف الدراسة لفتح القواعد والرسومات.</p><button class="btn secondary wide" onclick="showStudy()">الدراسة والقواعد</button></details>
       <div class="quick"><button class="btn secondary" onclick="openReview('wrong')">راجع أخطائي <span id="wrongCount">0</span></button><button class="btn secondary" onclick="openReview('saved')">أسئلتي المحفوظة <span id="savedCount">0</span></button></div>
       <div class="notice" id="bankNotice"></div>
+    </section>
+    <section id="profilePage" class="page">
+      <div class="section-head"><h2>الحساب الشخصي والإحصائيات</h2><span class="sub">Jouw resultaten</span></div>
+      <div class="stats profile-stats"><div class="stat"><strong id="profileExams">0</strong><span>امتحانات مكتملة</span></div><div class="stat"><strong id="profileRate">—</strong><span>متوسط النتائج</span></div><div class="stat"><strong id="profilePassed">0</strong><span>ناجحة</span></div></div>
+      <div class="section-head" style="margin-top:20px"><h2>سجل الامتحانات</h2></div><div id="examHistory" class="card"></div>
+      <div class="quick"><button class="btn secondary" onclick="openReview('wrong')">أخطائي المحفوظة <span id="wrongCountProfile">0</span></button><button class="btn secondary" onclick="openReview('saved')">أسئلتي المحفوظة <span id="savedCountProfile">0</span></button></div>
+      <div class="section-head" style="margin-top:20px"><h2>تقدّمي حسب المحور</h2></div><div class="card" id="progressTopics"></div>
+      <button class="btn outline wide" style="margin-top:12px" onclick="resetProgress()">إعادة ضبط التقدم</button>
     </section>
     <section id="lessonDetail" class="page"><div id="lessonDetailArea"></div></section>
     <section id="quizPage" class="page"><div id="quizArea"></div></section>
@@ -54,25 +75,33 @@
       <div class="section-head"><h2>مصطلحات الطريق</h2><span class="sub">Verkeerswoorden</span></div>
       <input id="vocabSearch" class="search" type="search" placeholder="ابحث بالعربية أو الهولندية…" oninput="renderVocab()"><div class="grid" id="vocabGrid"></div>
     </section>
-    <section id="progressPage" class="page">
-      <div class="section-head"><h2>تقدّمي حسب المحور</h2><span class="sub">Voortgang</span></div><div class="card" id="progressTopics"></div>
-      <button class="btn outline wide" style="margin-top:12px" onclick="resetProgress()">إعادة ضبط التقدم</button>
-    </section>
   </main>
   <footer>التعلّم للتدريب فقط — راجع دائماً أحدث قواعد المرور الهولندية الرسمية.</footer>
 </div>
-<nav class="nav"><div class="navinner">
-  <button class="active" data-page="homePage" onclick="showPage('homePage',this)"><b>⌂</b>الرئيسية</button>
-  <button data-page="vocabPage" onclick="showPage('vocabPage',this);renderVocab()"><b>文</b>مصطلحات</button>
-  <button data-page="progressPage" onclick="showPage('progressPage',this);updateProgress()"><b>◴</b>التقدم</button>
-  <button data-page="reviewPage" onclick="openReview('wrong',this)"><b>↺</b>مراجعة</button>
-</div></nav>
 <script>
+const examDefinitions=[
+ ...Array.from({length:15},(_,i)=>({id:`mock-${i+1}`,group:'mock',badge:`الفحص ${i+1}`,title:`الفحص الشامل ${i+1}`,description:'أسئلة متنوعة في الأولويات واللوحات والمخاطر والسرعة والمركبة، بتدريب مستقل غير رسمي.',count:50,minutes:100,topics:['all'],art:'intersection'})),
+ {id:'law',group:'special',badge:'الأوراق القانونية',title:'الأوراق القانونية ورخصة القيادة',description:'رخصة القيادة والتأمين والفحص الدوري APK والمسؤولية القانونية.',count:32,minutes:100,topics:['vehicle'],art:'document'},
+ {id:'sign-priority',group:'special',badge:'اللوحات 1',title:'اللوحات 1 · السرعة والأولوية والاتجاهات',description:'لوحات السرعة والأولوية والاتجاهات وكيفية تطبيقها.',count:40,minutes:100,topics:['signs','priority'],art:'sign'},
+ {id:'sign-restriction',group:'special',badge:'اللوحات 2',title:'اللوحات 2 · المنع والإلزام',description:'لوحات المنع والإلزام واللوحات الإضافية Onderborden.',count:40,minutes:100,topics:['signs'],art:'sign'},
+ {id:'sign-warning',group:'special',badge:'التحذير والمناطق',title:'اللوحات التحذيرية واللوحات البيضاء',description:'لوحات التحذير الهولندية ومناطق الأحياء السكنية والمناطق.',count:63,minutes:100,topics:['signs','motorway'],art:'warning'},
+ {id:'markings',group:'special',badge:'الخطوط والطريق',title:'الخطوط الأرضية والطريق',description:'أسنان القرش والخطوط المتصلة والمتقطعة ومسارات الحافلات والدراجات.',count:28,minutes:100,topics:['signals'],art:'road'},
+ {id:'priority-1',group:'special',badge:'الأفضليات 1',title:'الأفضليات 1 · التقاطعات',description:'التقاطعات المتكافئة وأولوية اليمين وقاعدة الاستمرار على الطريق.',count:28,minutes:100,topics:['priority'],art:'intersection'},
+ {id:'priority-2',group:'special',badge:'الأفضليات 2',title:'الأفضليات 2 · الدوارات والمشاة',description:'الدوارات وعبور المشاة ومستخدمي الطريق ذوي الاحتياجات الخاصة.',count:28,minutes:100,topics:['priority'],art:'roundabout'},
+ {id:'priority-3',group:'special',badge:'الأفضليات 3',title:'الأفضليات 3 · الدراجات والترام',description:'الدراجات والسكوتر Bromfiets/Snorfiets والترام.',count:28,minutes:100,topics:['priority','signals'],art:'bike'},
+ {id:'priority-4',group:'special',badge:'الأفضليات 4',title:'أفضليات السائقين والمشاة',description:'حالات مركبة عند التقاطعات والانعطاف وتفاعل السائقين والمشاة.',count:28,minutes:100,topics:['priority'],art:'intersection'},
+ {id:'convoys',group:'special',badge:'المواكب والطوارئ',title:'الرتل العسكري والجنازة والطوارئ',description:'قواعد المواكب العسكرية والجنائزية ومركبات الطوارئ ذات الأولوية.',count:27,minutes:100,topics:['priority','hazards'],art:'emergency'},
+ {id:'parking',group:'special',badge:'الوقوف والتوقف',title:'الوقوف والتوقف',description:'التمييز بين Stilstaan وParkeren والخطوط الصفراء والزرقاء وقرص الوقوف.',count:28,minutes:100,topics:['speed'],art:'parking'},
+ {id:'vehicle',group:'special',badge:'الميكانيك والأضوية',title:'الميكانيك وأضوية السيارة',description:'أضواء السيارة والإطارات ولوحة العدادات والسوائل.',count:28,minutes:60,topics:['vehicle'],art:'vehicle'},
+ {id:'load',group:'special',badge:'الحمولة',title:'الحمولة والمقطورات',description:'أبعاد الحمولة وبروزها وتأمينها وقواعد المقطورات Aanhangwagen.',count:30,minutes:100,topics:['vehicle'],art:'truck'},
+ {id:'risk',group:'special',badge:'الخطورة والبيئة',title:'الخطورة والبيئة والأدوية والكحول',description:'الكحول والأدوية المؤثرة والقيادة الاقتصادية Het Nieuwe Rijden.',count:28,minutes:60,topics:['hazards','motorway','vehicle'],art:'warning'},
+ {id:'hazard-3d',group:'special',badge:'ردات الفعل 3D',title:'ردات الفعل · مواقف مصورة',description:'اختر التصرف المناسب: الفرملة أو رفع القدم عن الوقود أو الاستمرار.',count:25,minutes:60,topics:['hazards'],art:'road'}
+];
 const topics=[
  {id:'signs',ar:'اللوحات المرورية',nl:'Verkeersborden',icon:'⛔',desc:'تحذير · منع · إلزام · معلومات'},
  {id:'signals',ar:'إشارات الطريق والخطوط',nl:'Verkeerslichten en wegmarkeringen',icon:'🚦',desc:'إشارات ضوئية · خطوط · رجال مرور'},
  {id:'priority',ar:'الأولوية والتقاطعات',nl:'Voorrangsregels en kruispunten',icon:'↔',desc:'يمين · دوارات · مشاة · طوارئ'},
- {id:'hazards',ar:'إدراك المخاطر',nl:'Gevaarherkenning',icon:'⚠️',desc:'قرار خلال 8 ثوانٍ'},
+ {id:'hazards',ar:'إدراك المخاطر',nl:'Gevaarherkenning',icon:'⚠️',desc:'تقييم الخطر ضمن وقت الامتحان'},
  {id:'speed',ar:'السرعة والتجاوز والوقوف',nl:'Snelheid, inhalen en parkeren',icon:'◷',desc:'مسافة · تجاوز · ركن'},
  {id:'motorway',ar:'الطرق السريعة والطقس',nl:'Autosnelweg, tunnels en weer',icon:'🛣️',desc:'اندماج · نفق · انزلاق'},
  {id:'vehicle',ar:'المركبة والبيئة والسلامة',nl:'Voertuig, milieu en veiligheid',icon:'🚘',desc:'إطارات · أضواء · وثائق'}
@@ -110,7 +139,7 @@ const lessons={
   ['Remmen · الفرملة','Remmen','اخترها عندما يتطلب الخطر المحتمل إبطاءً سريعاً أو توقفاً: طفل قرب حافة الطريق، سيارة تخرج، أو مركبة أمامك تكبح. استخدم فرملة متزنة وتجنب فقدان السيطرة.'],
   ['Gas loslaten · ارفع القدم عن الوقود','Gas loslaten','اختيار احترازي عند وجود خطر محتمل غير وشيك: اقتراب من تقاطع محجوب أو ازدحام يتباطأ. ارفع القدم واستعد للفرملة.'],
   ['Niets doen · الاستمرار','Niets doen','إذا كانت الصورة خالية من خطر متوقع وكانت السرعة والمسافة مناسبتين، حافظ على القيادة الآمنة. لا يعني ذلك تجاهل قواعد الطريق أو التوقف عن المراقبة.'],
-  ['قاعدة الثواني الثماني','8 seconden','في المحاكاة اضغط قرارك قبل انتهاء المؤقت. بعد 8 ثوانٍ تسجل الإجابة خطأ وتنتقل تلقائياً؛ لا يتم احتساب التأخير كإجابة صحيحة.'],
+  ['المؤقت الموحد','Examenduur','في الامتحان التجريبي استخدم الوقت الإجمالي الظاهر أعلى الشاشة، وتنقل بين الأسئلة بحرية قبل تسليم الإجابات للمراجعة.'],
   ['مسح الطريق','Vooruitkijken en scannen','انظر بعيداً وقريباً وافحص الجوانب والمرايا. ابحث عن علامات الخطر المبكر مثل عجلات متجهة، أبواب مفتوحة أو أطفال قرب الرصيف.'],
   ['اختيار مبني على السياق','Situatie beoordelen','وازن سرعة مركبتك، المسافة، التماسك، وحركة الآخرين. لا تستخدم المنبه أو المناورة الحادة بديلاً عن التباطؤ الآمن.']
  ]},
@@ -230,8 +259,8 @@ const sectionKnowledge=questions;
 let progress=loadProgress();
 let quiz={items:[],index:0,answers:0,correct:0,mode:'',phase:'',timerId:null,deadline:0,locked:false,results:[]};
 function loadProgress(){
- try{const p=JSON.parse(localStorage.getItem('theorieBProgressV2')||'{}');return{done:p.done||0,correct:p.correct||0,byTopic:p.byTopic||{},wrong:Array.isArray(p.wrong)?p.wrong:[],saved:Array.isArray(p.saved)?p.saved:[],lessons:Array.isArray(p.lessons)?p.lessons:[]}}
- catch(e){return{done:0,correct:0,byTopic:{},wrong:[],saved:[],lessons:[]}}
+ try{const p=JSON.parse(localStorage.getItem('theorieBProgressV2')||'{}');return{done:p.done||0,correct:p.correct||0,byTopic:p.byTopic||{},wrong:Array.isArray(p.wrong)?p.wrong:[],saved:Array.isArray(p.saved)?p.saved:[],lessons:Array.isArray(p.lessons)?p.lessons:[],exams:Array.isArray(p.exams)?p.exams:[]}}
+ catch(e){return{done:0,correct:0,byTopic:{},wrong:[],saved:[],lessons:[],exams:[]}}
 }
 function saveProgress(){localStorage.setItem('theorieBProgressV2',JSON.stringify(progress))}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -256,20 +285,120 @@ function artSvg(kind,label=''){
  return common+d+`<text x="110" y="105" text-anchor="middle" font-size="1" fill="#172a27">${t}</text></svg>`;
 }
 function art(kind,label,small=false){return `<div class="artbox"><img class="art${small?' small':''}" alt="${esc(label)}" src="data:image/svg+xml,${encodeURIComponent(artSvg(kind,label))}"></div>`}
+function hazardArt(q){
+ const obstacle=q.art==='child'?'<circle cx="110" cy="47" r="10" fill="#e1a15e"/><path d="M110 59v24m0-16-14 11m14-11 13 9m-13 7-10 15m10-15 12 15" stroke="#31594a" stroke-width="6" stroke-linecap="round"/>':
+ q.art==='bike'?'<circle cx="89" cy="72" r="20" fill="none" stroke="#185f48" stroke-width="5"/><circle cx="145" cy="72" r="20" fill="none" stroke="#185f48" stroke-width="5"/><path d="m89 72 22-29 20 29H89l18-21m4-8h14" fill="none" stroke="#185f48" stroke-width="5"/>':
+ q.art==='signals'?'<rect x="101" y="26" width="25" height="70" rx="8" fill="#202826"/><circle cx="113" cy="43" r="7" fill="#e33"/><circle cx="113" cy="62" r="7" fill="#eac534"/><circle cx="113" cy="81" r="7" fill="#39a76d"/>':
+ q.art==='emergency'?'<path d="M70 85h91l-9-24H94L82 76H70z" fill="#fff" stroke="#b53a3a" stroke-width="4"/><path d="M111 62h26v19H99z" fill="#b9d8e6"/><path d="M111 51h18" stroke="#2872bd" stroke-width="6"/>':
+ q.art==='car'||q.art==='bus'||q.art==='truck'?'<path d="M70 83h95l-10-25H94L82 74H70z" fill="#2b8768" stroke="#164e40" stroke-width="4"/><circle cx="94" cy="87" r="8" fill="#222"/><circle cx="146" cy="87" r="8" fill="#222"/>':
+ '<path d="m112 38 26 45H86z" fill="#fff" stroke="#d33" stroke-width="6"/><path d="M112 52v14m0 8v1" stroke="#222" stroke-width="5" stroke-linecap="round"/>';
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140" role="img" aria-label="${esc(q.nl)}"><rect width="220" height="140" rx="14" fill="#eaf3ef"/><path d="M30 90 75 12h70l45 78" fill="#81978c"/><path d="m78 82 20-58m44 58-20-58" stroke="#fff" stroke-width="3"/><path d="M110 79V31" stroke="#fff" stroke-width="4" stroke-dasharray="8 7"/>${obstacle}<path d="M0 99q50-10 110 0t110 0v41H0z" fill="#253b34"/><path d="M14 109h192" stroke="#d9e3dd" stroke-width="3"/><path d="M72 137a38 38 0 0 1 76 0" fill="none" stroke="#fff" stroke-width="8"/><circle cx="110" cy="120" r="8" fill="#fff"/><path d="m110 120 18-21" stroke="#df4040" stroke-width="5" stroke-linecap="round"/></svg>`;
+ return `<div class="artbox"><img class="art" alt="${esc(q.nl)}" src="data:image/svg+xml,${encodeURIComponent(svg)}"></div>`;
+}
 function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function showPage(id,btn){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');
  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='studyPage'||id==='lessonDetail')setActiveTab('studyTab');else if(id==='homePage')setActiveTab('examsTab');else if(id==='profilePage')setActiveTab('profileTab');
 }
 function topicAccuracy(id){const s=progress.byTopic[id]||{done:0,correct:0};return s.done?Math.round(s.correct/s.done*100):0}
 function renderTopics(){
- document.getElementById('topicGrid').innerHTML=topics.map(t=>`<button class="card topic" onclick="openLesson('${t.id}')"><span class="topic-head"><span class="symbol">${t.icon}</span><span class="tag">${topicAccuracy(t.id)}%</span></span><strong>${t.ar}</strong><span class="sub" dir="ltr">${t.nl}</span><span class="sub">${t.desc}</span><span class="topic-progress"><span style="width:${topicAccuracy(t.id)}%"></span></span></button>`).join('');
- document.getElementById('bankNotice').textContent=`${questions.length} سؤال معرفة وفهم متنوعاً و${hazardScenarios.length} مشهداً لإدراك المخاطر. المحتوى تعليمي مستقل وغير رسمي ولا يتضمن أسئلة CBR الأصلية.`;
+ const cards=topics.map(t=>{const ruleCount=lessons[t.id].rules.length+(t.id==='signs'?signGroups.length:0),completion=progress.lessons.includes(t.id)?100:topicAccuracy(t.id);return `<button class="card topic" onclick="openLesson('${t.id}')"><span class="topic-head"><span class="symbol">${t.icon}</span><span class="tag">${completion}%</span></span><strong>${t.ar}</strong><span class="sub" dir="ltr">${t.nl}</span><span class="sub">${ruleCount} قاعدة مصوّرة · ${t.desc}</span><span class="topic-progress"><span style="width:${completion}%"></span></span></button>`}).join('');
+ document.getElementById('studyGrid').innerHTML=cards;
+ document.getElementById('bankNotice').textContent=`بنك التدريب الحالي: ${questions.length} سؤال معرفة وفهم و${hazardScenarios.length} مشهداً لإدراك المخاطر. الأعداد الظاهرة لكل اختبار تعكس الأسئلة الفريدة المتاحة حالياً ولا تكرر السؤال لبلوغ العدد المستهدف. المحتوى تعليمي مستقل وغير رسمي ولا يتضمن أسئلة CBR الأصلية.`;
+}
+let activeExamFilter='all',activeExam=null,examDeadline=0,examTimerId=null;
+function questionPool(def){
+ const pool=[...questions,...hazardScenarios];
+ return pool.filter(q=>def.topics.includes('all')||def.topics.includes(q.topic));
+}
+function examArtwork(kind){
+ const icon=kind==='warning'?'<path d="M170 25 220 112h-100z" fill="#fff" stroke="#d33" stroke-width="9"/><path d="M170 50v28m0 12v2" stroke="#172a27" stroke-width="8" stroke-linecap="round"/>':
+ kind==='sign'?'<circle cx="170" cy="68" r="44" fill="#fff" stroke="#d33" stroke-width="10"/><text x="170" y="79" text-anchor="middle" font-size="29" font-weight="800" fill="#172a27">50</text>':
+ kind==='road'?'<path d="M90 150 140 10h60l50 140" fill="#626f69"/><path d="M170 145V18" stroke="#fff" stroke-width="6" stroke-dasharray="14 12"/><path d="M115 113h110" stroke="#f8faf8" stroke-width="8"/>':
+ kind==='roundabout'?'<circle cx="170" cy="68" r="47" fill="none" stroke="#fff" stroke-width="20"/><circle cx="170" cy="68" r="27" fill="#96b9a9"/><path d="m124 40 22 4-8 20m64 57-3-22-20 8" fill="none" stroke="#1973b9" stroke-width="8" stroke-linecap="round"/>':
+ kind==='bike'?'<circle cx="135" cy="91" r="28" fill="none" stroke="#172a27" stroke-width="5"/><circle cx="211" cy="91" r="28" fill="none" stroke="#172a27" stroke-width="5"/><path d="m135 91 27-43 27 43h-54l21-30m14-13h20" fill="none" stroke="#218263" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>':
+ kind==='vehicle'?'<circle cx="170" cy="68" r="45" fill="#193c34"/><circle cx="170" cy="68" r="27" fill="none" stroke="#fff" stroke-width="7"/><path d="M170 41v27l20 12m-20-12-19 13" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>':
+ kind==='document'?'<path d="M131 20h62l25 25v92h-87z" fill="#fff" stroke="#23765a" stroke-width="7"/><path d="M193 21v27h25m-69 25h48m-48 18h48m-48 18h36" fill="none" stroke="#23765a" stroke-width="6" stroke-linecap="round"/>':
+ kind==='emergency'?'<path d="M94 88h146l-14-34h-95l-20 20H94z" fill="#fff" stroke="#b53a3a" stroke-width="6"/><path d="M146 54h48v24h-65z" fill="#acd4c6"/><path d="M165 35h25" stroke="#2872bd" stroke-width="9"/><circle cx="130" cy="95" r="13" fill="#172a27"/><circle cx="211" cy="95" r="13" fill="#172a27"/>':
+ kind==='truck'?'<path d="M94 42h114v54H94z" fill="#d2a74e" stroke="#61512f" stroke-width="5"/><path d="M208 60h34l22 24v12h-56z" fill="#fff" stroke="#61512f" stroke-width="5"/><circle cx="130" cy="99" r="13" fill="#172a27"/><circle cx="232" cy="99" r="13" fill="#172a27"/>':
+ kind==='parking'?'<rect x="124" y="20" width="92" height="96" rx="14" fill="#2371b9"/><path d="M152 99V39h24c31 0 31 39 0 39h-24" fill="none" stroke="#fff" stroke-width="10"/>':
+ '<path d="M170 18v117M105 75h130" stroke="#626f69" stroke-width="23"/><path d="M170 21v35m0 39v35m-61-55h33m56 0h33" stroke="#fff" stroke-width="5" stroke-dasharray="10 8"/><path d="m170 70 0-35m0 35 33 0m-33 0-25 24" fill="none" stroke="#2872bd" stroke-width="7" stroke-linecap="round"/><circle cx="170" cy="70" r="8" fill="#d33"/>';
+ return `<svg viewBox="0 0 340 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="340" height="150" rx="20" fill="#eaf3ef"/><circle cx="170" cy="73" r="61" fill="#d7e9e0"/>${icon}</svg>`;
+}
+function renderExams(){
+ const visible=examDefinitions.filter(e=>activeExamFilter==='all'||e.group===activeExamFilter);
+ document.getElementById('examGrid').innerHTML=visible.map(e=>{
+  const actual=Math.min(e.count,questionPool(e).length),short=actual<e.count;
+  return `<article class="card exam-card"><div class="exam-art">${examArtwork(e.art)}<span class="exam-badge">${esc(e.badge)}</span></div><div class="exam-body"><div class="exam-meta"><span class="question-count">${actual} سؤال</span><span>◷ ${e.minutes} دقيقة</span></div><h3 class="exam-title">${esc(e.title)}</h3><p class="exam-description">${esc(e.description)}</p><button class="btn wide exam-start" onclick="startExam('${e.id}')">ابدأ الامتحان ←</button>${short?`<p class="exam-count-note">المتاح حالياً ${actual} من ${e.count} سؤالاً مستهدفاً في هذا القسم.</p>`:''}</div></article>`;
+ }).join('');
+}
+function filterExams(filter){
+ activeExamFilter=filter;
+ document.querySelectorAll('.filter-chip').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+ renderExams();
+}
+function toggleDrawer(open){document.getElementById('drawer').classList.toggle('hide',!open)}
+function setActiveTab(id){['studyTab','examsTab','profileTab'].forEach(tab=>document.getElementById(tab).classList.toggle('active',tab===id))}
+function showProfile(){updateProgress();showPage('profilePage');setActiveTab('profileTab')}
+function showStudy(){renderTopics();showPage('studyPage');setActiveTab('studyTab')}
+function showExams(){renderExams();showPage('homePage');setActiveTab('examsTab')}
+function startExam(id){
+ const def=examDefinitions.find(e=>e.id===id);if(!def)return;
+ const items=shuffle(questionPool(def)).slice(0,def.count);
+ if(!items.length){alert('لا توجد أسئلة متاحة لهذا الاختبار بعد.');return}
+ if(examTimerId)clearInterval(examTimerId);
+ activeExam={definition:def,items,answers:Array(items.length).fill(null),explanations:Array(items.length).fill(false),index:0,showNav:true};
+ examDeadline=Date.now()+def.minutes*60*1000;
+ showPage('quizPage');renderExamQuestion();
+ examTimerId=setInterval(updateExamTimer,1000);
+}
+function updateExamTimer(){
+ if(!activeExam)return;
+ const remaining=Math.max(0,Math.ceil((examDeadline-Date.now())/1000)),el=document.getElementById('examTimer');
+ if(el)el.textContent=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;
+ if(remaining===0)finishExam(true);
+}
+function renderExamQuestion(){
+ if(!activeExam)return;
+ const {definition:d,items,answers,index}=activeExam,q=items[index];
+ const nav=items.map((_,i)=>`<button class="${answers[i]!==null?'answered ':''}${index===i?'current':''}" aria-label="السؤال ${i+1}" onclick="goExamQuestion(${i})">${i+1}</button>`).join('');
+ const options=q.opts.map((o,i)=>`<button class="answer ${answers[index]===i?'selected':''}" onclick="chooseExamAnswer(${i})">${esc(o)}</button>`).join('');
+ document.getElementById('quizArea').innerHTML=`<div class="exam-topbar"><div class="exam-controls"><strong>${esc(d.title)}</strong><span class="timer safe" id="examTimer"></span></div><div class="progress"><div style="width:${Math.round((index+1)/items.length*100)}%"></div></div><div class="exam-controls"><span class="sub">السؤال ${index+1} من ${items.length}</span><span class="sub">${answers.filter(x=>x!==null).length} إجابة</span></div></div><div class="card"><p class="type-label">${q.type==='hazard'?'إدراك المخاطر':q.type==='truefalse'?'صح أو خطأ':'معرفة وفهم'} · ${esc(q.topic)}</p>${q.type==='hazard'?hazardArt(q):art(q.art,q.nl)}<h2 style="font-size:18px;margin:0">${esc(q.q)}</h2><p class="sub" dir="ltr">${esc(q.nl)}</p><div>${options}</div><div class="exam-actions"><button class="btn secondary" onclick="goExamQuestion(${Math.max(0,index-1)})" ${index===0?'disabled':''}>السابق</button><button class="btn secondary" onclick="goExamQuestion(${Math.min(items.length-1,index+1)})" ${index===items.length-1?'disabled':''}>التالي</button></div><div class="exam-actions"><button class="btn outline" onclick="toggleExamExplanation()" ${answers[index]===null?'disabled':''}>شرح الإجابة</button><button class="btn outline" onclick="toggleExamNav()">قائمة الأسئلة</button><button class="btn outline" onclick="speakCurrentDutch()">🔊 نطق Nederlands</button></div>${activeExam.explanations[index]?`<div class="feedback"><strong>التفسير</strong><p>${esc(q.why)}</p></div>`:''}<h3 class="${activeExam.showNav?'':'hide'}">التنقل بين الأسئلة</h3><div class="question-nav ${activeExam.showNav?'':'hide'}">${nav}</div><button class="btn wide" onclick="confirmFinishExam()">تسليم الامتحان ومراجعة الإجابات</button></div>`;
+ updateExamTimer();
+}
+function chooseExamAnswer(i){if(!activeExam)return;activeExam.answers[activeExam.index]=i;activeExam.explanations[activeExam.index]=false;renderExamQuestion()}
+function goExamQuestion(i){if(!activeExam)return;activeExam.index=i;renderExamQuestion()}
+function toggleExamExplanation(){if(!activeExam||activeExam.answers[activeExam.index]===null)return;activeExam.explanations[activeExam.index]=!activeExam.explanations[activeExam.index];renderExamQuestion()}
+function toggleExamNav(){if(!activeExam)return;activeExam.showNav=!activeExam.showNav;renderExamQuestion()}
+function speakCurrentDutch(){
+ if(!activeExam)return;
+ if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){alert('ميزة النطق غير متاحة على هذا الجهاز.');return}
+ const utterance=new SpeechSynthesisUtterance(activeExam.items[activeExam.index].nl);utterance.lang='nl-NL';window.speechSynthesis.speak(utterance);
+}
+function confirmFinishExam(){
+ if(!activeExam)return;
+ const unanswered=activeExam.answers.filter(x=>x===null).length;
+ if(unanswered&&!confirm(`لديك ${unanswered} سؤالاً دون إجابة. هل تريد التسليم الآن؟`))return;
+ if(!unanswered&&!confirm('هل تريد تسليم الامتحان وعرض النتيجة؟'))return;
+ finishExam(false);
+}
+function finishExam(timeExpired){
+ if(!activeExam)return;
+ if(examTimerId)clearInterval(examTimerId);examTimerId=null;
+ const {definition:d,items,answers}=activeExam,correct=items.reduce((sum,q,i)=>sum+(answers[i]===q.a?1:0),0),passMark=d.group==='mock'?44:Math.ceil(items.length*.7),passed=correct>=passMark;
+ const record={id:d.id,title:d.title,correct,total:items.length,passed,date:new Date().toISOString()};
+ progress.exams.unshift(record);progress.exams=progress.exams.slice(0,50);
+ items.forEach((q,i)=>{progress.done++;if(answers[i]===q.a)progress.correct++;else if(!progress.wrong.includes(q.id))progress.wrong.push(q.id)});
+ saveProgress();activeExam=null;updateProgress();
+ const review=items.map((q,i)=>`<div class="review-item"><strong>${i+1}. ${esc(q.q)}</strong><div class="sub">${answers[i]===q.a?'✓ صحيح':answers[i]===null?'— بلا إجابة':'✗ غير صحيح'} · الإجابة: ${esc(q.opts[q.a])}</div>${answers[i]!==null&&answers[i]!==q.a?`<p>إجابتك: ${esc(q.opts[answers[i]])}</p>`:''}<p>${esc(q.why)}</p>${art(q.art,q.nl)}</div>`).join('');
+ document.getElementById('quizArea').innerHTML=`<div class="card"><div style="text-align:center"><div class="bigscore">${correct} / ${items.length}</div><h2>${passed?'أحسنت، اجتزت التدريب':'انتهى الامتحان'}</h2><p>${Math.round(correct/items.length*100)}% · حد النجاح التدريبي ${passMark} من ${items.length}${timeExpired?' · انتهى الوقت':''}</p><button class="btn wide" onclick="showPage('homePage');setActiveTab('examsTab')">العودة إلى الامتحانات</button></div><h3>مراجعة الإجابات والتفسيرات</h3>${review}</div>`;
+ showPage('quizPage');
 }
 function openLesson(id){
  const t=topics.find(x=>x.id===id),l=lessons[id];if(!t||!l)return;
  let html=`<div class="lesson-head"><button class="back" onclick="showPage('homePage')">← الرئيسية</button><div><h2 class="lesson-title">${l.title}</h2><span class="sub" dir="ltr">${l.nl}</span></div></div><div class="card lesson"><p>${l.intro}</p>`;
- l.rules.forEach((r,i)=>{const kind=id==='signs'?(['warning','priority','ban','mandatory','parking','road','direction','info'][i]||'info'):id==='signals'?['signals','signals','road','priority','tram','officer','crossing'][i]:id==='hazards'?['car','car','car','signals','road','road'][i]:id==='priority'?['crossing','priority','roundabout','bike','crossing','emergency','crossing'][i]:id==='motorway'?['merge','road','shoulder','tunnel','weather','weather','truck'][i]:id==='vehicle'?['tyre','car','car','car','bike','info','road'][i]:['sign','distance','road','road','parking','crossing','town'][i];html+=`<div class="rule">${art(kind,r[1])}<h3>${r[0]} <span class="word" dir="ltr">${r[1]}</span></h3><p>${r[2]}</p></div>`});
+ l.rules.forEach((r,i)=>{const kind=id==='signs'?(['warning','priority','ban','mandatory','parking','road','direction','info'][i]||'info'):id==='signals'?['signals','signals','road','priority','tram','officer','crossing'][i]:id==='hazards'?['car','car','car','signals','road','road'][i]:id==='priority'?['crossing','priority','roundabout','bike','crossing','emergency','crossing'][i]:id==='motorway'?['merge','road','shoulder','tunnel','weather','weather','truck'][i]:id==='vehicle'?['tyre','car','car','car','bike','info','road'][i]:['sign','distance','road','road','parking','crossing','town'][i];html+=`<div class="rule">${art(kind,r[1])}<h3>${r[0]} <span class="word" dir="ltr">${r[1]}</span></h3><p><strong>الشرح والتطبيق:</strong> ${r[2]}</p></div>`});
  if(id==='signs')html+=`<h3>مكتبة رسومات SVG محلية · A–L</h3><p class="sub">رسومات تعليمية للمجموعات، وليست صوراً رسمية كاملة للكتالوج. لا تتضمن فئات اللوحات الهولندية الرسمية حرف I؛ أُدرج لتوضيح تسلسل الحروف.</p><div class="sign-grid">${signGroups.map(([letter,name,detail,kind])=>`<div class="card sign-item">${art(kind,`${letter} ${name}`,true)}<strong>${letter} · ${name}</strong><span class="sub">${detail}</span></div>`).join('')}</div>`;
  const bankCount=id==='hazards'?hazardScenarios.length:questions.filter(q=>q.topic===id).length;
  html+=`<div class="note"><strong>مصطلح سريع:</strong> <span dir="ltr">${vocabulary.slice(0,5).map(v=>v[0]).join(' · ')}</span></div><button class="btn outline wide" onclick="markLesson('${id}')">${progress.lessons.includes(id)?'تمت مراجعة المحور ✓':'وضع علامة: راجعت هذا المحور'}</button><button class="btn secondary wide" style="margin-top:8px" onclick="startTopicQuiz('${id}')">تدرّب على بنك المحور · ${bankCount} سؤالاً</button><button class="btn wide" style="margin-top:8px" onclick="startTopicMock('${id}')">امتحان مصغر للمحور</button></div>`;
@@ -286,7 +415,7 @@ function beginQuiz(items,mode,phase=''){
 function topicQuestions(id){return id==='hazards'?hazardScenarios:questions.filter(q=>q.topic===id)}
 function startTopicQuiz(id){beginQuiz(shuffle(topicQuestions(id)),'section',id)}
 function startTopicMock(id){const items=shuffle(topicQuestions(id)).slice(0,Math.min(10,topicQuestions(id).length));beginQuiz(items,'section-exam',id)}
-function startMockExam(){beginQuiz(shuffle(hazardScenarios),'mock-hazard')}
+function startMockExam(){startExam('mock-1')}
 function reviewQuestions(mode){
  const ids=mode==='wrong'?progress.wrong:progress.saved;const all=[...questions,...hazardScenarios];return ids.map(id=>all.find(q=>q.id===id)).filter(Boolean)
 }
@@ -295,15 +424,10 @@ function startQuizFromHome(mode){startReviewQuiz(mode)}
 function renderQuestion(){
  if(quiz.index>=quiz.items.length){if(quiz.mode==='mock-hazard'){quiz.mode='mock-knowledge';quiz.phase='knowledge';quiz.items=shuffle(sectionKnowledge).slice(0,40);quiz.index=0;renderQuestion();return}if(quiz.mode==='mock-knowledge'){finishQuiz();return}finishQuiz();return}
  const q=quiz.items[quiz.index],hazard=q.type==='hazard';quiz.locked=false;
- const label=hazard?'إدراك المخاطر · 8 ثوانٍ':q.type==='truefalse'?'صح أو خطأ':q.type==='picture'?'سؤال مصوّر':'اختيار من متعدد';
- document.getElementById('quizArea').innerHTML=`<div class="qmeta"><span>${quiz.mode.startsWith('mock')?(quiz.mode==='mock-hazard'?'المرحلة 1/2 · إدراك المخاطر':'المرحلة 2/2 · المعرفة والفهم'):label}</span><span>${quiz.index+1} / ${quiz.items.length}${hazard?' · ':''}<strong id="timer" class="timer ${hazard?'':'safe'}">${hazard?'8':''}</strong></span></div><div class="progress"><div style="width:${quiz.index/quiz.items.length*100}%"></div></div><div class="card"><p class="type-label">${label}</p>${art(q.art,q.nl)}<h2 style="font-size:18px;margin:0">${q.q}</h2><p class="sub" dir="ltr">${q.nl}</p><div id="answers">${q.opts.map((o,i)=>`<button class="answer" onclick="chooseAnswer(${i})">${o}</button>`).join('')}</div><div class="row"><button id="saveBtn" class="btn outline" onclick="toggleSaved('${q.id}')">${progress.saved.includes(q.id)?'★ محفوظ':'☆ احفظ السؤال'}</button><span class="sub">${hazard?'قرارك قبل انتهاء الوقت':''}</span></div><div id="feedback"></div><button id="nextBtn" class="btn wide hide" onclick="nextQuestion()">التالي</button></div>`;
- if(hazard)startHazardTimer();
+ const label=hazard?'إدراك المخاطر':q.type==='truefalse'?'صح أو خطأ':q.type==='picture'?'سؤال مصوّر':'اختيار من متعدد';
+ document.getElementById('quizArea').innerHTML=`<div class="qmeta"><span>${label}</span><span>${quiz.index+1} / ${quiz.items.length}</span></div><div class="progress"><div style="width:${quiz.index/quiz.items.length*100}%"></div></div><div class="card"><p class="type-label">${label}</p>${art(q.art,q.nl)}<h2 style="font-size:18px;margin:0">${q.q}</h2><p class="sub" dir="ltr">${q.nl}</p><div id="answers">${q.opts.map((o,i)=>`<button class="answer" onclick="chooseAnswer(${i})">${o}</button>`).join('')}</div><div class="row"><button id="saveBtn" class="btn outline" onclick="toggleSaved('${q.id}')">${progress.saved.includes(q.id)?'★ محفوظ':'☆ احفظ السؤال'}</button></div><div id="feedback"></div><button id="nextBtn" class="btn wide hide" onclick="nextQuestion()">التالي</button></div>`;
 }
-function startHazardTimer(){
- quiz.deadline=Date.now()+8000;const el=document.getElementById('timer');
- quiz.timerId=setInterval(()=>{const left=Math.max(0,Math.ceil((quiz.deadline-Date.now())/1000));if(el)el.textContent=left;if(left<=0){clearInterval(quiz.timerId);quiz.timerId=null;if(!quiz.locked)recordAnswer(-1,true)}},100);
-}
-function chooseAnswer(i){if(quiz.locked)return;if(quiz.timerId){clearInterval(quiz.timerId);quiz.timerId=null}recordAnswer(i,false)}
+function chooseAnswer(i){if(quiz.locked)return;recordAnswer(i,false)}
 function recordAnswer(i,timedOut){
  if(quiz.locked)return;quiz.locked=true;const q=quiz.items[quiz.index],good=i===q.a;quiz.answers++;if(good)quiz.correct++;
  quiz.results.push({q,choice:i,good,timedOut});
@@ -313,11 +437,9 @@ function recordAnswer(i,timedOut){
  const buttons=[...document.querySelectorAll('.answer')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct');if(j===i&&i!==q.a)b.classList.add('wrong')});
  const feedback=document.getElementById('feedback');if(feedback)feedback.innerHTML=`<div class="feedback ${good?'good':'bad'}"><strong>${timedOut?'انتهى الوقت · ':''}${good?'إجابة صحيحة':'إجابة غير صحيحة'}</strong><p>${q.why}</p></div>`;
  const next=document.getElementById('nextBtn');if(next)next.classList.remove('hide');
- if(quiz.mode==='mock-hazard'&&timedOut){const nextButton=document.getElementById('nextBtn');if(nextButton)nextButton.classList.add('hide');setTimeout(nextQuestion,950)}
 }
 function nextQuestion(){if(quiz.timerId)clearInterval(quiz.timerId);quiz.index++;renderQuestion()}
 function finishQuiz(){
- if(quiz.timerId)clearInterval(quiz.timerId);quiz.timerId=null;
  const rate=quiz.answers?Math.round(quiz.correct/quiz.answers*100):0;let extra='';
  if(quiz.mode==='mock-knowledge'||quiz.mode==='mock-hazard'){
   const hazardResults=quiz.results.filter(r=>r.q.type==='hazard'),knowledgeResults=quiz.results.filter(r=>r.q.type!=='hazard');
@@ -341,11 +463,15 @@ function updateProgress(){
  const rate=progress.done?Math.round(progress.correct/progress.done*100):0,mastered=topics.filter(t=>topicAccuracy(t.id)>=70).length;
  document.getElementById('statDone').textContent=progress.done.toLocaleString('ar');document.getElementById('statRate').textContent=progress.done?rate+'%':'—';document.getElementById('statLessons').textContent=mastered+'/7';
  document.getElementById('overallPct').textContent=Math.round(topics.reduce((n,t)=>n+topicAccuracy(t.id),0)/topics.length)+'%';document.getElementById('overallBar').style.width=`${Math.round(topics.reduce((n,t)=>n+topicAccuracy(t.id),0)/topics.length)}%`;
- document.getElementById('wrongCount').textContent=progress.wrong.length;document.getElementById('savedCount').textContent=progress.saved.length;
+ document.getElementById('wrongCount').textContent=progress.wrong.length;document.getElementById('savedCount').textContent=progress.saved.length;document.getElementById('wrongCountProfile').textContent=progress.wrong.length;document.getElementById('savedCountProfile').textContent=progress.saved.length;
  document.getElementById('progressTopics').innerHTML=topics.map(t=>`<div class="listrow"><span>${t.ar}<br><span class="sub" dir="ltr">${t.nl}</span><div class="progress"><div style="width:${topicAccuracy(t.id)}%"></div></div></span><strong>${topicAccuracy(t.id)}%</strong></div>`).join('');
+ const history=progress.exams||[],average=history.length?Math.round(history.reduce((n,e)=>n+e.correct/e.total*100,0)/history.length):0;
+ document.getElementById('profileExams').textContent=history.length.toLocaleString('ar');document.getElementById('profileRate').textContent=history.length?average+'%':'—';document.getElementById('profilePassed').textContent=history.filter(e=>e.passed).length.toLocaleString('ar');
+ document.getElementById('examHistory').innerHTML=history.length?history.map(e=>`<div class="listrow"><span><strong>${esc(e.title)}</strong><br><span class="sub">${new Date(e.date).toLocaleDateString('ar-NL')}</span></span><span class="tag">${e.correct}/${e.total} · ${e.passed?'ناجح':'لم يجتز'}</span></div>`).join(''):'<p class="sub">ستظهر هنا نتائج امتحاناتك بعد إكمال أول اختبار.</p>';
  renderTopics();
+ renderExams();
 }
-function resetProgress(){if(confirm('هل تريد إعادة ضبط كل التقدم والأسئلة المحفوظة؟')){progress={done:0,correct:0,byTopic:{},wrong:[],saved:[],lessons:[]};saveProgress();updateProgress();showPage('homePage')}}
+function resetProgress(){if(confirm('هل تريد إعادة ضبط كل التقدم وسجل الامتحانات والأسئلة المحفوظة؟')){progress={done:0,correct:0,byTopic:{},wrong:[],saved:[],lessons:[],exams:[]};saveProgress();updateProgress();showPage('homePage')}}
 renderTopics();renderVocab();updateProgress();
 </script>
 </body>
